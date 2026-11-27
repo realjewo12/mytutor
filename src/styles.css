@@ -1,0 +1,147 @@
+/* © MBOGLABS. All rights reserved.
+   Shell styles: simple, neutral, readable on small phones.
+   Lessons bring their own styles; nothing here is class-specific. */
+
+:root {
+  --ink: #1f2937;
+  --muted: #4b5563;
+  --bg: #f7f7f5;
+  --card: #ffffff;
+  --primary: #1f4e79;
+  --primary-ink: #ffffff;
+  --border: #d1d5db;
+  --ok: #166534;
+  --error: #9a3412; /* dark orange: readable, and not "scary red" for children */
+  --radius: 12px;
+  --tap: 48px; /* minimum touch target size */
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+  /* System fonts only: nothing to download. */
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--bg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+#app {
+  flex: 1;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+h1, h2 { line-height: 1.2; }
+/* Focus is moved to the title by the router for screen readers;
+   it is not clickable, so no visible focus ring is needed there. */
+h1:focus, h1:focus-visible { outline: none; box-shadow: none; }
+
+.screen-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.brand { color: var(--primary); letter-spacing: 0.04em; margin: 8px 0; }
+.lead { font-size: 1.15rem; color: var(--muted); }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin: 16px 0;
+}
+.card h2 { font-size: 1rem; margin: 0 0 8px; color: var(--muted); }
+
+/* Buttons */
+button, .btn {
+  font: inherit;
+  min-height: var(--tap);
+  min-width: var(--tap);
+  padding: 8px 16px;
+  border-radius: var(--radius);
+  border: 2px solid var(--primary);
+  background: var(--card);
+  color: var(--primary);
+  cursor: pointer;
+}
+.btn-primary { background: var(--primary); color: var(--primary-ink); }
+
+/* Clear keyboard focus, as required for accessibility */
+:focus-visible {
+  outline: 4px solid var(--ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 8px #fde68a;
+}
+
+.btn-primary:disabled { opacity: 0.7; cursor: wait; }
+
+/* Vertical list of big buttons */
+.stack { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
+
+/* Forms */
+form { display: flex; flex-direction: column; gap: 16px; margin-top: 8px; }
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field label { font-weight: 600; }
+.field input {
+  font: inherit;
+  min-height: var(--tap);
+  padding: 8px 12px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--ink);
+}
+.field input:focus-visible { border-color: var(--primary); }
+.hint { margin: 0; font-size: 0.9rem; color: var(--muted); }
+
+.checkbox { display: flex; align-items: center; gap: 10px; min-height: var(--tap); }
+.checkbox input { width: 24px; height: 24px; }
+
+.form-error {
+  margin: 0;
+  padding: 12px;
+  border-left: 4px solid var(--error);
+  background: #fff7ed;
+  color: var(--error);
+  border-radius: 4px;
+}
+
+/* A button that looks like a link */
+.link {
+  border: none;
+  background: none;
+  padding: 0 4px;
+  min-width: 0;
+  text-decoration: underline;
+}
+.switch-link { margin-top: 24px; text-align: center; }
+
+.lang-toggle { display: flex; gap: 6px; }
+.lang-btn[aria-pressed="true"] { background: var(--primary); color: var(--primary-ink); }
+
+.ok { color: var(--ok); margin: 0; }
+.error { color: var(--error); margin: 0; }
+
+.app-footer {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+  padding: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "mytutor",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MYTUTOR app shell: accounts, students and class selection. © MBOGLABS. All rights reserved.",
+  "author": "MBOGLABS",
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check:classes": "node scripts/check-classes.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.0.0"
+  },
+  "devDependencies": {
+    "vite": "^7.0.0"
+  }
+}

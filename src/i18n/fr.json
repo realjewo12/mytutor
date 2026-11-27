@@ -1,0 +1,52 @@
+{
+  "app.name": "MYTUTOR",
+  "lang.label": "Langue",
+  "lang.en": "English",
+  "lang.fr": "Français",
+  "welcome.tagline": "Apprends à ton rythme, même sans internet.",
+
+  "start.login": "Se connecter",
+  "start.signup": "Créer un compte",
+
+  "common.back": "Retour",
+  "common.wait": "Patientez…",
+  "common.logout": "Se déconnecter",
+
+  "field.email": "E-mail",
+  "field.phone": "Numéro de téléphone",
+  "field.phoneHint": "Exemple : 6 70 00 00 00",
+  "field.password": "Mot de passe",
+  "field.passwordHint": "Au moins 8 caractères",
+  "field.passwordConfirm": "Retapez le mot de passe",
+  "field.showPassword": "Afficher le mot de passe",
+  "field.identifier": "E-mail ou numéro de téléphone",
+  "field.identifierHint": "Utilisez l'e-mail ou le numéro du compte",
+
+  "signup.title": "Créer un compte",
+  "signup.intro": "Pour un parent ou un tuteur. Vous ajouterez les élèves ensuite.",
+  "signup.submit": "Créer mon compte",
+  "signup.haveAccount": "Vous avez déjà un compte ?",
+
+  "login.title": "Connexion",
+  "login.submit": "Se connecter",
+  "login.noAccount": "Pas encore de compte ?",
+
+  "home.title": "Vous êtes connecté",
+  "home.loggedInAs": "Compte : {who}",
+  "home.next": "Ensuite : choisir qui apprend (à l'étape 4).",
+
+  "err.config": "L'application n'est pas encore reliée à Supabase. Remplissez le fichier .env (voir README, étape 2) et relancez npm run dev.",
+  "err.emailInvalid": "Entrez une adresse e-mail valide.",
+  "err.phoneInvalid": "Entrez un numéro valide, par exemple 6 70 00 00 00.",
+  "err.passwordShort": "Le mot de passe doit avoir au moins 8 caractères.",
+  "err.passwordMismatch": "Les deux mots de passe sont différents.",
+  "err.identifierInvalid": "Entrez votre e-mail ou numéro, et votre mot de passe.",
+  "err.invalidCredentials": "E-mail, numéro ou mot de passe incorrect.",
+  "err.emailTaken": "Un compte utilise déjà cet e-mail. Essayez de vous connecter.",
+  "err.phoneTaken": "Ce numéro est peut-être déjà utilisé par un autre compte.",
+  "err.offline": "Pas de connexion internet. Internet est nécessaire pour créer un compte ou pour la première connexion.",
+  "err.rateLimited": "Trop de tentatives. Attendez quelques minutes, puis réessayez.",
+  "err.confirmEmail": "Vérifiez votre boîte e-mail pour confirmer le compte, puis connectez-vous.",
+  "err.phoneLoginMissing": "La connexion par téléphone n'est pas encore active sur le serveur. Utilisez votre e-mail pour l'instant.",
+  "err.generic": "Une erreur est survenue. Réessayez."
+}

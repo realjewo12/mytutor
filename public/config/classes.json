@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "subsystems": [
+    {
+      "id": "anglophone",
+      "name": { "en": "Anglophone", "fr": "Anglophone" },
+      "defaultLang": "en",
+      "classes": [
+        { "id": "class-1", "name": { "en": "Class 1", "fr": "Class 1" }, "lessons": "lessons/class-1/manifest.json" },
+        { "id": "class-2", "name": { "en": "Class 2", "fr": "Class 2" }, "lessons": "lessons/class-2/manifest.json" },
+        { "id": "class-3", "name": { "en": "Class 3", "fr": "Class 3" }, "lessons": "lessons/class-3/manifest.json" },
+        { "id": "class-4", "name": { "en": "Class 4", "fr": "Class 4" }, "lessons": "lessons/class-4/manifest.json" },
+        { "id": "class-5", "name": { "en": "Class 5", "fr": "Class 5" }, "lessons": "lessons/class-5/manifest.json" },
+        { "id": "class-6", "name": { "en": "Class 6", "fr": "Class 6" }, "lessons": "lessons/class-6/manifest.json" },
+        { "id": "form-1", "name": { "en": "Form 1", "fr": "Form 1" }, "lessons": "lessons/form-1/manifest.json" },
+        { "id": "form-2", "name": { "en": "Form 2", "fr": "Form 2" }, "lessons": "lessons/form-2/manifest.json" },
+        { "id": "form-3", "name": { "en": "Form 3", "fr": "Form 3" }, "lessons": "lessons/form-3/manifest.json" },
+        { "id": "form-4", "name": { "en": "Form 4", "fr": "Form 4" }, "lessons": "lessons/form-4/manifest.json" },
+        { "id": "form-5", "name": { "en": "Form 5", "fr": "Form 5" }, "lessons": "lessons/form-5/manifest.json" },
+        { "id": "lower-sixth", "name": { "en": "Lower Sixth", "fr": "Lower Sixth" }, "lessons": "lessons/lower-sixth/manifest.json" },
+        { "id": "upper-sixth", "name": { "en": "Upper Sixth", "fr": "Upper Sixth" }, "lessons": "lessons/upper-sixth/manifest.json" }
+      ]
+    },
+    {
+      "id": "francophone",
+      "name": { "en": "Francophone", "fr": "Francophone" },
+      "defaultLang": "fr",
+      "classes": [
+        { "id": "sil", "name": { "en": "SIL", "fr": "SIL" }, "lessons": "lessons/sil/manifest.json" },
+        { "id": "cp", "name": { "en": "CP", "fr": "CP" }, "lessons": "lessons/cp/manifest.json" },
+        { "id": "ce1", "name": { "en": "CE1", "fr": "CE1" }, "lessons": "lessons/ce1/manifest.json" },
+        { "id": "ce2", "name": { "en": "CE2", "fr": "CE2" }, "lessons": "lessons/ce2/manifest.json" },
+        { "id": "cm1", "name": { "en": "CM1", "fr": "CM1" }, "lessons": "lessons/cm1/manifest.json" },
+        { "id": "cm2", "name": { "en": "CM2", "fr": "CM2" }, "lessons": "lessons/cm2/manifest.json" },
+        { "id": "6e", "name": { "en": "6e", "fr": "6e" }, "lessons": "lessons/6e/manifest.json" },
+        { "id": "5e", "name": { "en": "5e", "fr": "5e" }, "lessons": "lessons/5e/manifest.json" },
+        { "id": "4e", "name": { "en": "4e", "fr": "4e" }, "lessons": "lessons/4e/manifest.json" },
+        { "id": "3e", "name": { "en": "3e", "fr": "3e" }, "lessons": "lessons/3e/manifest.json" },
+        { "id": "2nde", "name": { "en": "2nde", "fr": "2nde" }, "lessons": "lessons/2nde/manifest.json" },
+        { "id": "1ere", "name": { "en": "1ère", "fr": "1ère" }, "lessons": "lessons/1ere/manifest.json" },
+        { "id": "terminale", "name": { "en": "Terminale", "fr": "Terminale" }, "lessons": "lessons/terminale/manifest.json" }
+      ]
+    }
+  ]
+}

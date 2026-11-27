@@ -1,0 +1,52 @@
+{
+  "app.name": "MYTUTOR",
+  "lang.label": "Language",
+  "lang.en": "English",
+  "lang.fr": "Français",
+  "welcome.tagline": "Learn at your own pace, even without internet.",
+
+  "start.login": "Log in",
+  "start.signup": "Create an account",
+
+  "common.back": "Back",
+  "common.wait": "Please wait…",
+  "common.logout": "Log out",
+
+  "field.email": "Email",
+  "field.phone": "Phone number",
+  "field.phoneHint": "Example: 6 70 00 00 00",
+  "field.password": "Password",
+  "field.passwordHint": "At least 8 characters",
+  "field.passwordConfirm": "Type the password again",
+  "field.showPassword": "Show password",
+  "field.identifier": "Email or phone number",
+  "field.identifierHint": "Use the email or phone number of the account",
+
+  "signup.title": "Create an account",
+  "signup.intro": "For a parent or guardian. You will add the students next.",
+  "signup.submit": "Create my account",
+  "signup.haveAccount": "Already have an account?",
+
+  "login.title": "Log in",
+  "login.submit": "Log in",
+  "login.noAccount": "No account yet?",
+
+  "home.title": "You are logged in",
+  "home.loggedInAs": "Account: {who}",
+  "home.next": "Next: choose who is learning (coming in step 4).",
+
+  "err.config": "The app is not connected to Supabase yet. Fill in the .env file (see README, step 2) and restart npm run dev.",
+  "err.emailInvalid": "Enter a valid email address.",
+  "err.phoneInvalid": "Enter a valid phone number, for example 6 70 00 00 00.",
+  "err.passwordShort": "The password needs at least 8 characters.",
+  "err.passwordMismatch": "The two passwords are not the same.",
+  "err.identifierInvalid": "Enter your email or phone number, and your password.",
+  "err.invalidCredentials": "Wrong email, phone number or password.",
+  "err.emailTaken": "An account already uses this email. Try to log in.",
+  "err.phoneTaken": "This phone number may already be used by another account.",
+  "err.offline": "No internet connection. You need internet to create an account or to log in the first time.",
+  "err.rateLimited": "Too many attempts. Wait a few minutes, then try again.",
+  "err.confirmEmail": "Check your email inbox to confirm your account, then log in.",
+  "err.phoneLoginMissing": "Phone login is not set up on the server yet. Use your email for now.",
+  "err.generic": "Something went wrong. Please try again."
+}
