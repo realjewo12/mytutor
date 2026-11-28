@@ -2,17 +2,25 @@
 // App entry point: prepares language, registers screens, starts the router.
 
 import './styles.css';
-import { initI18n, t } from './i18n.js';
+import { initI18n, t, onLangChange } from './i18n.js';
 import { addRoute, setGuard, startRouter, go, currentName } from './router.js';
 import { getCurrentAccount, reconnectIfNeeded } from './services/auth.js';
 import { isConfigured } from './services/supabase.js';
+import { getCurrentStudent, updateStudent, onStudentsChanged } from './services/students.js';
+import { landingScreen, hasValidClass } from './services/landing.js';
+import { syncNow, syncSoon } from './services/sync.js';
 import { welcomeScreen } from './screens/welcome.js';
 import { loginScreen } from './screens/login.js';
 import { signupScreen } from './screens/signup.js';
-import { homeScreen } from './screens/home.js';
+import { studentsScreen } from './screens/students.js';
+import { addStudentScreen } from './screens/addStudent.js';
+import { chooseClassScreen } from './screens/chooseClass.js';
+import { classHomeScreen } from './screens/classHome.js';
 
 // Screens anyone can see. Every other screen needs a logged-in account.
 const PUBLIC_SCREENS = ['welcome', 'login', 'signup'];
+// Screens that also need a chosen student.
+const STUDENT_SCREENS = ['choose-class', 'class-home'];
 
 async function start() {
   // Auto-updating copyright year in the footer.
@@ -28,30 +36,49 @@ async function start() {
   addRoute('welcome', welcomeScreen); // first = default screen
   addRoute('login', loginScreen);
   addRoute('signup', signupScreen);
-  addRoute('home', homeScreen);
-  // Coming next: whoIsLearning, addStudent, chooseClass, classHome, settings.
+  addRoute('students', studentsScreen);
+  addRoute('add-student', addStudentScreen);
+  addRoute('choose-class', chooseClassScreen);
+  addRoute('class-home', classHomeScreen);
+  // Coming in step 5: settings.
 
-  // Runs before every screen. "Logged in" = an account is current on THIS
-  // phone, which works offline (no server call needed).
+  // Runs before every screen. Everything here reads the phone only: works offline.
   setGuard(async (screen) => {
     const account = await getCurrentAccount();
-    if (!account && !PUBLIC_SCREENS.includes(screen)) return 'welcome';
-    if (account && PUBLIC_SCREENS.includes(screen)) return 'home';
+    if (!account) return PUBLIC_SCREENS.includes(screen) ? null : 'welcome';
+    if (PUBLIC_SCREENS.includes(screen)) return landingScreen(); // already logged in
+
+    if (STUDENT_SCREENS.includes(screen)) {
+      const student = await getCurrentStudent(account.id);
+      if (!student) return 'students';
+      if (screen === 'class-home' && !(await hasValidClass(student))) return 'choose-class';
+    }
     return null; // stay
   });
 
-  // Internet is back: after an offline login, open the online session quietly.
+  // A student was added or changed on this phone -> send it soon.
+  onStudentsChanged(() => syncSoon());
+
+  // The language switch also remembers the choice for the current student.
+  onLangChange(async (lang) => {
+    const account = await getCurrentAccount();
+    const student = account && (await getCurrentStudent(account.id));
+    if (student && student.lang !== lang) await updateStudent(account.id, student.id, { lang });
+  });
+
+  // Internet is back: reopen the online session if needed, then sync.
   window.addEventListener('online', async () => {
     const result = await reconnectIfNeeded();
-    if (result === 'signedOut') go('welcome'); // password was changed on another phone
-    else if (result === 'reconnected' && currentName() === 'home') go('home'); // refresh status
+    if (result === 'signedOut') { go('welcome'); return; } // password changed on another phone
+    await syncNow();
+    if (currentName() === 'students') go('students'); // refresh status
   });
-  // Redraw the home status when the connection drops.
   window.addEventListener('offline', () => {
-    if (currentName() === 'home') go('home');
+    if (currentName() === 'students') go('students');
   });
 
   startRouter();
+  syncSoon(); // catch up on anything left from last time
 }
 
 start();

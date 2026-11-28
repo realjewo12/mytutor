@@ -43,7 +43,7 @@ body {
 h1, h2 { line-height: 1.2; }
 /* Focus is moved to the title by the router for screen readers;
    it is not clickable, so no visible focus ring is needed there. */
-h1:focus, h1:focus-visible { outline: none; box-shadow: none; }
+h1:focus, h1:focus-visible, h2:focus, h2:focus-visible { outline: none; box-shadow: none; }
 
 .screen-header {
   display: flex;
@@ -53,6 +53,7 @@ h1:focus, h1:focus-visible { outline: none; box-shadow: none; }
   flex-wrap: wrap;
 }
 
+.screen-header + .hint { margin-top: 12px; }
 .brand { color: var(--primary); letter-spacing: 0.04em; margin: 8px 0; }
 .lead { font-size: 1.15rem; color: var(--muted); }
 
@@ -130,6 +131,40 @@ form { display: flex; flex-direction: column; gap: 16px; margin-top: 8px; }
 .switch-link { margin-top: 24px; text-align: center; }
 
 .lang-toggle { display: flex; gap: 6px; }
+
+/* Who is learning? */
+.student-list { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.student-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 72px;
+  text-align: left;
+  border-color: var(--border);
+  color: var(--ink);
+}
+.avatar {
+  flex: none;
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--primary); color: var(--primary-ink);
+  font-size: 1.4rem; font-weight: 700;
+}
+.student-text { display: flex; flex-direction: column; min-width: 0; }
+.student-name { font-size: 1.2rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; }
+
+/* Choose class */
+.choice { display: flex; flex-direction: column; align-items: flex-start; text-align: left; min-height: 72px; }
+.choice-title { font-size: 1.2rem; font-weight: 700; }
+.class-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; margin: 12px 0 20px; }
+.class-btn { min-height: 64px; font-size: 1.15rem; font-weight: 600; }
+[aria-current="true"] { background: var(--primary); color: var(--primary-ink); }
+
+/* Class home */
+.class-badge { font-size: 1.3rem; font-weight: 700; color: var(--primary); margin: 0; }
+.lesson-slot { border: 2px dashed var(--primary); background: #f5f9fd; }
 .lang-btn[aria-pressed="true"] { background: var(--primary); color: var(--primary-ink); }
 
 .ok { color: var(--ok); margin: 0; }

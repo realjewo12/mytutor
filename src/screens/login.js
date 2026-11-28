@@ -3,6 +3,8 @@
 
 import { el, field, formError, showPasswordToggle, withBusy, languageToggle } from '../ui.js';
 import { t } from '../i18n.js';
+import { landingScreen } from '../services/landing.js';
+import { syncWithTimeout } from '../services/sync.js';
 import { go, getParams } from '../router.js';
 import { logIn } from '../services/auth.js';
 
@@ -32,7 +34,12 @@ export function loginScreen(container) {
         identifier: identifier.input.value.trim(),
         password: password.input.value,
       }));
-      if (result.ok) go('home');
+      if (result.ok) {
+        // Download this account's students first (max 4 s), so a new phone
+        // lands on the right student and class.
+        if (result.mode !== 'offline') await syncWithTimeout();
+        go(await landingScreen());
+      }
       else {
         error.show(t(`err.${result.code}`));
         password.input.value = ''; // never leave a wrong password in the box

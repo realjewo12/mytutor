@@ -23,6 +23,7 @@ import {
 } from './validation.js';
 import * as vault from './offlineVault.js';
 import * as accounts from './accounts.js';
+import { clearLocalData as clearStudents } from './students.js';
 import { getLang } from '../i18n.js';
 
 // After an OFFLINE login we keep the password in memory only (never saved), so we
@@ -213,6 +214,8 @@ export async function removeAccountFromDevice(id) {
   if (current?.id === id) await logOut();
   if ((await getSessionUserId()) === id) clearLocalSession();
   await accounts.removeAccount(id);
+  // Its students on this phone too (they stay safe on the server if they were synced).
+  await clearStudents(id);
 }
 
 // ---------- current account ----------

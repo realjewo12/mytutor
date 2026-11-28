@@ -118,10 +118,14 @@ src/services/supabase.js       Supabase connection (reads .env)
 src/services/auth.js           sign up, log in (online + offline), log out
 src/services/accounts.js       accounts saved on this phone, current account
 src/services/offlineVault.js   offline password check (PBKDF2, never the password)
+src/services/students.js       students saved on this phone (works offline)
+src/services/sync.js           sends / receives students to / from Supabase
+src/services/landing.js        which screen to open after login
 src/services/validation.js     email / phone / password checks
 src/services/classes.js        loads classes.json
 src/services/storage.js        everything saved on the device
-src/screens/                   welcome, signup, login, home (temporary)
+src/screens/                   welcome, signup, login, students, addStudent,
+                               chooseClass, classHome
 src/styles.css                 neutral shell styles
 ```
 
@@ -130,7 +134,7 @@ src/styles.css                 neutral shell styles
 - [x] Step 1: project structure, language switch, class list loading
 - [x] **Step 2: Supabase + online sign up / log in (email or phone) / log out**
 - [x] **Step 3: offline login + several accounts per device**
-- [ ] Step 4: students + class selection
+- [x] **Step 4: students ("Who is learning?") + class selection + sync**
 - [ ] Step 5: class home placeholder, settings, lesson plug-in guide
 - [ ] Step 6: offline web app (PWA) + Android APK
 
@@ -152,7 +156,7 @@ src/styles.css                 neutral shell styles
 6. Wrong password → "Wrong email, phone number or password", and the password box empties.
 7. Sign up again with the same email → "already uses this email". Same phone with
    a new email → "already used by another account". A password ending with a space →
-   "cannot start or end with a space" (spaces inside are fine). A common password like `Password1234` → "too common or has appeared in a data leak".
+   "cannot start or end with a space" (spaces inside are fine). A common password like `Password123` → "too weak or leaked".
 8. Open `http://localhost:5173/#/home` while logged out → you are sent to the start screen.
 9. Browser DevTools → Network → "Offline", try to log in → the "No internet" message.
    (Offline login arrives in step 3.)
@@ -186,3 +190,25 @@ To simulate airplane mode: DevTools (F12) → **Network** tab → throttling men
    (it still exists in Supabase).
 10. DevTools → **Application** → Local Storage → `mytutor:accounts`: you see a
     `verifier` (salt + hash), and **never** the password.
+
+### Step 4: students and classes
+
+1. Log in: you land on **"Who is learning?"** (empty the first time).
+2. **Add a student** → first name → **Anglophone** → **Class 1** → "Hello, …!" with
+   "Class 1 · Anglophone" and the dashed **Lessons** spot.
+3. **Students** → add a second student → **Francophone** → **6e** → the screens
+   switch to **French** (each student keeps their own language).
+4. Supabase **Table Editor → students**: both rows, with `class_id` and `lang`.
+5. **Airplane mode test:** log out → DevTools **Offline** → tap your account →
+   password → you land **directly on the last student's class**.
+6. Still offline: open the other student → **Change class** → pick another class.
+   The students screen shows "1 change(s) waiting to be sent".
+7. Go back **online**: within a few seconds the message disappears and Supabase
+   shows the new class.
+8. **New phone simulation:** DevTools → Application → Local Storage → right-click
+   `http://localhost:5173` → **Clear**. Log in again online: both students
+   come back from Supabase.
+9. **classes.json:** add `{ "id": "form-6", "name": { "en": "Form 6", "fr": "Form 6" } }`
+   to the Anglophone list, reload → it appears in the class grid. Remove `6e`,
+   reload, open a 6e student → "The class saved before is no longer available".
+   (Undo your edits afterwards.)
