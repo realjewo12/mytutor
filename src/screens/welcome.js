@@ -9,7 +9,8 @@ import { isConfigured } from '../services/supabase.js';
 
 export function welcomeScreen(container) {
   container.append(
-    // (container.append would print the word "null", so I spread an empty array instead. The warning appears when .env is missing; see README step 2).
+    // Developer warning if .env is missing (see README, step 2).
+    // (container.append would print the word "null", so we spread an empty list instead.)
     ...(isConfigured ? [] : [el('p', { class: 'form-error', role: 'alert' }, t('err.config'))]),
     el('header', { class: 'screen-header' },
       el('h1', { class: 'brand' }, t('app.name')),

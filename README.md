@@ -64,7 +64,9 @@ Stop the server with `Ctrl + C`. **After editing `.env`, restart it.**
 ### 3.4 Create the tables
 1. Open **SQL Editor → New query**.
 2. Paste all of `supabase/migrations/001_accounts_and_students.sql` → **Run**.
-3. Check **Table Editor**: you see `profiles` and `students`, both marked RLS enabled.
+3. Do the same, one file at a time and in order, for
+   `002_login_attempts.sql` and `003_phone_check.sql`.
+4. Check **Table Editor**: you see `profiles`, `students` and `login_attempts`, all with RLS enabled.
 
 ### 3.5 Deploy the phone-login function
 Email login works without this; phone login needs it.
@@ -147,7 +149,13 @@ src/styles.css                 neutral shell styles
    with the **phone number** (any format: `670000000`, `+237 6 70 00 00 00`).
 6. Wrong password → "Wrong email, phone number or password", and the password box empties.
 7. Sign up again with the same email → "already uses this email". Same phone with
-   a new email → "phone number may already be used".
+   a new email → "already used by another account". A password with a space →
+   "cannot contain spaces". A common password like `Password123` → "too weak or leaked".
 8. Open `http://localhost:5173/#/home` while logged out → you are sent to the start screen.
 9. Browser DevTools → Network → "Offline", try to log in → the "No internet" message.
    (Offline login arrives in step 3.)
+10. **Attempt limit** (needs `002_login_attempts.sql` + the updated function):
+    log in by **phone** with a wrong password 5 times; the 6th try, even with the
+    right password, says "Too many attempts". Table Editor → `login_attempts`
+    shows 5 rows. Delete them (or wait 15 minutes) → the right password works
+    and the rows are removed.

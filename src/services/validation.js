@@ -3,6 +3,11 @@
 
 export const PASSWORD_MIN = 8;
 
+/** True if the text contains a space (or tab, line break...). Not allowed in passwords. */
+export function hasWhitespace(input) {
+  return /\s/.test(String(input ?? ''));
+}
+
 /**
  * Turns what the user typed into the international format "+237670000000".
  * Accepts: "6 70 00 00 00", "670000000", "237670000000", "+237 670-00-00-00",

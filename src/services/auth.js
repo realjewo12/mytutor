@@ -8,7 +8,7 @@
 
 import { supabase, isConfigured, SESSION_STORAGE_KEY } from './supabase.js';
 import {
-  PASSWORD_MIN, normalizePhone, isValidEmail, normalizeEmail, looksLikeEmail,
+  PASSWORD_MIN, normalizePhone, isValidEmail, normalizeEmail, looksLikeEmail, hasWhitespace,
 } from './validation.js';
 import { getLang } from '../i18n.js';
 
@@ -21,11 +21,20 @@ export async function signUp({ email, phone, password, passwordConfirm }) {
   const cleanPhone = normalizePhone(phone);
   if (!isValidEmail(cleanEmail)) return fail('emailInvalid');
   if (!cleanPhone) return fail('phoneInvalid');
+  if (hasWhitespace(password)) return fail('passwordSpaces');
   if ((password ?? '').length < PASSWORD_MIN) return fail('passwordShort');
   if (password !== passwordConfirm) return fail('passwordMismatch');
   if (!navigator.onLine) return fail('offline');
 
-  // 2. Create the account. Phone + language travel as "metadata";
+  // 2. Is the phone number free? (database function from 003_phone_check.sql)
+  //    Checking first gives a clear message instead of a vague server error.
+  const { data: phoneFree, error: phoneError } = await supabase.rpc('is_phone_available', {
+    p_phone: cleanPhone,
+  });
+  if (phoneError) return fail(mapAuthError(phoneError));
+  if (phoneFree === false) return fail('phoneTaken');
+
+  // 3. Create the account. Phone + language travel as "metadata";
   //    the database trigger copies them into the profiles table.
   const { data, error } = await supabase.auth.signUp({
     email: cleanEmail,
@@ -119,17 +128,30 @@ function fail(code) {
 
 /** Turn Supabase errors into our short codes (and never show raw server text). */
 function mapAuthError(error) {
+  // Always log the real error for you (browser DevTools -> Console).
+  console.warn('[auth] Supabase error:', error.name, error.status, error.code, error.message);
+
   const msg = (error.message || '').toLowerCase();
-  if (error.name === 'AuthRetryableFetchError' || msg.includes('failed to fetch')) return 'offline';
+  const networkFailure =
+    (error.name === 'AuthRetryableFetchError' && !error.status) ||
+    /failed to fetch|networkerror|load failed/.test(msg);
+  if (networkFailure) {
+    // Only say "no internet" when the phone really is offline.
+    return navigator.onLine ? 'serverUnreachable' : 'offline';
+  }
+  if ([502, 503, 504].includes(error.status)) return 'serverUnreachable';
   if (error.status === 429) return 'rateLimited';
   if (error.code === 'invalid_credentials' || msg.includes('invalid login credentials')) {
     return 'invalidCredentials';
   }
   if (error.code === 'user_already_exists' || msg.includes('already registered')) return 'emailTaken';
-  if (error.code === 'weak_password') return 'passwordShort';
+  // Too short, or found in a list of leaked passwords ("Prevent use of leaked passwords").
+  if (error.code === 'weak_password') return 'passwordWeak';
   if (error.code === 'email_not_confirmed') return 'confirmEmail';
-  // The profiles trigger failed: almost always the UNIQUE phone rule.
-  if (msg.includes('database error saving new user')) return 'phoneTaken';
-  console.warn('Unmapped auth error:', error); // visible to you in the browser console
+  // Backup only: the profiles trigger failed (usually the UNIQUE phone rule,
+  // e.g. two people signing up with the same number at the same moment).
+  if (msg.includes('database error saving new user') || error.code === 'unexpected_failure') {
+    return 'phoneTaken';
+  }
   return 'generic';
 }
