@@ -3,7 +3,7 @@
 
 import { el, field, formError, showPasswordToggle, withBusy, languageToggle } from '../ui.js';
 import { t } from '../i18n.js';
-import { go } from '../router.js';
+import { go, getParams } from '../router.js';
 import { logIn } from '../services/auth.js';
 
 export function loginScreen(container) {
@@ -18,6 +18,10 @@ export function loginScreen(container) {
   });
   const error = formError();
   const submit = el('button', { type: 'submit', class: 'btn-primary' }, t('login.submit'));
+
+  // Coming from an account on the start screen: fill it in, ask only for the password.
+  const prefill = getParams().identifier;
+  if (prefill) identifier.input.value = prefill;
 
   const form = el('form', {
     novalidate: true,
@@ -42,16 +46,19 @@ export function loginScreen(container) {
     submit,
   );
 
-  container.append(
+  container.append(...[
     el('header', { class: 'screen-header' },
       el('button', { type: 'button', onclick: () => go('welcome') }, '← ', t('common.back')),
       languageToggle(),
     ),
     el('h1', {}, t('login.title')),
+    navigator.onLine ? null : el('p', { class: 'notice' }, t('login.offlineNotice')),
     form,
     el('p', { class: 'switch-link' },
       t('login.noAccount'), ' ',
       el('button', { type: 'button', class: 'link', onclick: () => go('signup') }, t('start.signup')),
     ),
-  );
+  ].filter(Boolean)); // drop the empty notice slot when online
+
+  if (prefill) password.input.focus();
 }

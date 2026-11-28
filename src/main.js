@@ -3,8 +3,8 @@
 
 import './styles.css';
 import { initI18n, t } from './i18n.js';
-import { addRoute, setGuard, startRouter, go } from './router.js';
-import { getCurrentUser, onSignedOut } from './services/auth.js';
+import { addRoute, setGuard, startRouter, go, currentName } from './router.js';
+import { getCurrentAccount, reconnectIfNeeded } from './services/auth.js';
 import { isConfigured } from './services/supabase.js';
 import { welcomeScreen } from './screens/welcome.js';
 import { loginScreen } from './screens/login.js';
@@ -31,16 +31,25 @@ async function start() {
   addRoute('home', homeScreen);
   // Coming next: whoIsLearning, addStudent, chooseClass, classHome, settings.
 
-  // Runs before every screen: sends people to the right place.
+  // Runs before every screen. "Logged in" = an account is current on THIS
+  // phone, which works offline (no server call needed).
   setGuard(async (screen) => {
-    const user = await getCurrentUser();
-    if (!user && !PUBLIC_SCREENS.includes(screen)) return 'welcome';
-    if (user && PUBLIC_SCREENS.includes(screen)) return 'home';
+    const account = await getCurrentAccount();
+    if (!account && !PUBLIC_SCREENS.includes(screen)) return 'welcome';
+    if (account && PUBLIC_SCREENS.includes(screen)) return 'home';
     return null; // stay
   });
 
-  // If the session ends (e.g. logged out elsewhere), go back to the start.
-  onSignedOut(() => go('welcome'));
+  // Internet is back: after an offline login, open the online session quietly.
+  window.addEventListener('online', async () => {
+    const result = await reconnectIfNeeded();
+    if (result === 'signedOut') go('welcome'); // password was changed on another phone
+    else if (result === 'reconnected' && currentName() === 'home') go('home'); // refresh status
+  });
+  // Redraw the home status when the connection drops.
+  window.addEventListener('offline', () => {
+    if (currentName() === 'home') go('home');
+  });
 
   startRouter();
 }

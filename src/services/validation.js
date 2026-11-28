@@ -1,11 +1,16 @@
 // © MBOGLABS. All rights reserved.
 // Checks for what users type. (The server checks again: never trust only the app.)
 
-export const PASSWORD_MIN = 8;
+export const PASSWORD_MIN = 12; // long passphrases are allowed, e.g. "mango tree kribi 2026"
 
-/** True if the text contains a space (or tab, line break...). Not allowed in passwords. */
-export function hasWhitespace(input) {
-  return /\s/.test(String(input ?? ''));
+/**
+ * True if the text starts or ends with a space. Spaces INSIDE a password are
+ * fine (passphrases), but phone keyboards often add a space after a word by
+ * accident, which would make the password impossible to type again.
+ */
+export function hasEdgeSpaces(input) {
+  const text = String(input ?? '');
+  return text !== text.trim();
 }
 
 /**

@@ -133,6 +133,32 @@ form { display: flex; flex-direction: column; gap: 16px; margin-top: 8px; }
 .lang-btn[aria-pressed="true"] { background: var(--primary); color: var(--primary-ink); }
 
 .ok { color: var(--ok); margin: 0; }
+.notice {
+  margin: 0;
+  padding: 10px 12px;
+  border-left: 4px solid var(--primary);
+  background: #eef4fa;
+  border-radius: 4px;
+}
+
+/* Accounts saved on this phone (start screen) */
+.section-title { font-size: 1rem; color: var(--muted); margin: 24px 0 8px; }
+.account-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.account-row { display: flex; gap: 8px; }
+.account-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  border-color: var(--border);
+  color: var(--ink);
+  min-width: 0; /* lets long emails shrink instead of overflowing */
+}
+.account-icon { font-size: 1.5rem; }
+.account-text { display: flex; flex-direction: column; min-width: 0; }
+.account-email { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.account-remove { border-color: var(--border); color: var(--muted); }
 .error { color: var(--error); margin: 0; }
 
 .app-footer {

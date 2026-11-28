@@ -49,8 +49,8 @@ Stop the server with `Ctrl + C`. **After editing `.env`, restart it.**
 ### 3.2 Auth settings
 1. **Authentication → Sign In / Providers → Email**: turn **OFF** "Confirm email"
    (development only; decide before launch).
-2. If you see a **minimum password length** setting, set it to **8**
-   (the app already requires 8).
+2. Set the **minimum password length** to **12** (the app also requires 12;
+   spaces inside the password are allowed, so passphrases work).
 
 ### 3.3 Connect the app (`.env`)
 1. Copy `.env.example` to `.env` (same folder as `package.json`).
@@ -115,7 +115,9 @@ src/router.js                  one screen at a time (#/screen-name)
 src/i18n.js + i18n/            English / French texts
 src/ui.js                      safe helpers to build screens and forms
 src/services/supabase.js       Supabase connection (reads .env)
-src/services/auth.js           sign up, log in, log out
+src/services/auth.js           sign up, log in (online + offline), log out
+src/services/accounts.js       accounts saved on this phone, current account
+src/services/offlineVault.js   offline password check (PBKDF2, never the password)
 src/services/validation.js     email / phone / password checks
 src/services/classes.js        loads classes.json
 src/services/storage.js        everything saved on the device
@@ -127,7 +129,7 @@ src/styles.css                 neutral shell styles
 
 - [x] Step 1: project structure, language switch, class list loading
 - [x] **Step 2: Supabase + online sign up / log in (email or phone) / log out**
-- [ ] Step 3: offline login + several accounts per device
+- [x] **Step 3: offline login + several accounts per device**
 - [ ] Step 4: students + class selection
 - [ ] Step 5: class home placeholder, settings, lesson plug-in guide
 - [ ] Step 6: offline web app (PWA) + Android APK
@@ -140,8 +142,8 @@ src/styles.css                 neutral shell styles
 
 ### Step 2
 1. Without `.env`: the start screen shows an orange "not connected to Supabase" message.
-2. **Sign up** with an email, a phone like `6 70 00 00 00`, and a password of 8+
-   characters. You land on "You are logged in", with your phone shown as `+237670000000`.
+2. **Sign up** with an email, a phone like `6 70 00 00 00`, and a password of 12+
+   characters (e.g. `mango tree kribi 2026`). You land on "You are logged in", with your phone shown as `+237670000000`.
 3. In Supabase **Authentication → Users** you see the account; in
    **Table Editor → profiles** you see its phone and language.
 4. **Reload** the page: you are still logged in.
@@ -149,8 +151,8 @@ src/styles.css                 neutral shell styles
    with the **phone number** (any format: `670000000`, `+237 6 70 00 00 00`).
 6. Wrong password → "Wrong email, phone number or password", and the password box empties.
 7. Sign up again with the same email → "already uses this email". Same phone with
-   a new email → "already used by another account". A password with a space →
-   "cannot contain spaces". A common password like `Password123` → "too weak or leaked".
+   a new email → "already used by another account". A password ending with a space →
+   "cannot start or end with a space" (spaces inside are fine). A common password like `Password1234` → "too common or has appeared in a data leak".
 8. Open `http://localhost:5173/#/home` while logged out → you are sent to the start screen.
 9. Browser DevTools → Network → "Offline", try to log in → the "No internet" message.
    (Offline login arrives in step 3.)
@@ -159,3 +161,28 @@ src/styles.css                 neutral shell styles
     right password, says "Too many attempts". Table Editor → `login_attempts`
     shows 5 rows. Delete them (or wait 15 minutes) → the right password works
     and the rows are removed.
+
+### Step 3: offline login and several accounts
+
+Test in your computer's browser at **http://localhost:5173** (offline login needs
+the browser's crypto, which is only available on `localhost`, `https://` and
+inside the installed app; it is **not** available on `http://172.20.10.2:5173`).
+To simulate airplane mode: DevTools (F12) → **Network** tab → throttling menu →
+**Offline**. Switch back to **No throttling** to go online.
+
+1. Online, log in (or sign up). The home screen shows **● Online**. Log out:
+   the start screen lists the account under "Accounts on this phone".
+2. Go **Offline**. Tap the account: email filled in, cursor in the password box,
+   blue "No internet" notice. Right password → home with **Offline mode**.
+3. Offline, log in with the **phone number** instead: it works too.
+4. Offline, an account never used on this browser → "not been used on this phone yet".
+5. Offline, 5 wrong passwords → "Too many wrong passwords. Wait 15 minutes".
+6. Back online: create a second account, log out → both accounts are listed,
+   most recent first.
+7. Online, wrong password → "Wrong … password" (no offline shortcut when online).
+8. Log in offline, then go back online: within a second the home screen
+   switches to **● Online** (the online session reopens by itself).
+9. ✕ next to an account → confirm → it disappears from this phone
+   (it still exists in Supabase).
+10. DevTools → **Application** → Local Storage → `mytutor:accounts`: you see a
+    `verifier` (salt + hash), and **never** the password.

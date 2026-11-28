@@ -10,6 +10,7 @@ import { onLangChange } from './i18n.js';
 const routes = {};
 let fallback = null;
 let guard = null;
+let params = {}; // small values passed to the next screen, e.g. go('login', { identifier })
 
 /** Register a screen: addRoute('welcome', (container) => { ... }) */
 export function addRoute(name, render) {
@@ -25,9 +26,15 @@ export function setGuard(fn) {
   guard = fn;
 }
 
-export function go(name) {
+export function go(name, newParams = {}) {
+  params = newParams;
   if (currentName() === name) render();
   else location.hash = `#/${name}`; // triggers 'hashchange' -> render()
+}
+
+/** Values passed with go(); empty after a page reload. */
+export function getParams() {
+  return params;
 }
 
 export function currentName() {
@@ -57,9 +64,10 @@ async function render() {
     console.error(err);
     app.textContent = err.message;
   }
-  // Move keyboard / screen-reader focus to the new screen's title.
+  // Move keyboard / screen-reader focus to the new screen's title,
+  // unless the screen already focused something (e.g. the password box).
   const heading = app.querySelector('h1');
-  if (heading) {
+  if (heading && !app.contains(document.activeElement)) {
     heading.setAttribute('tabindex', '-1');
     heading.focus();
   }
