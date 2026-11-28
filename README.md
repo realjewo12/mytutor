@@ -156,8 +156,8 @@ src/styles.css                 neutral shell styles
 6. Wrong password → "Wrong email, phone number or password", and the password box empties.
 7. Sign up again with the same email → "already uses this email". Same phone with
    a new email → "already used by another account". A password ending with a space →
-   "cannot start or end with a space" (spaces inside are fine). A common password like `Password123` → "too weak or leaked".
-8. Open `http://localhost:5173/#/home` while logged out → you are sent to the start screen.
+   "cannot start or end with a space" (spaces inside are fine). A common password like `Password1234` → "too common or has appeared in a data leak".
+8. Open `http://localhost:5173/#/students` while logged out → you are sent to the start screen.
 9. Browser DevTools → Network → "Offline", try to log in → the "No internet" message.
    (Offline login arrives in step 3.)
 10. **Attempt limit** (needs `002_login_attempts.sql` + the updated function):
