@@ -75,7 +75,8 @@ footer{font-size:14px;color:var(--muted);text-align:center;padding:16px}
   var D = {"title":{"en":"Days of the week in French","fr":"Les jours de la semaine"},"intro":{"en":"A week has seven days. Let's learn their French names.","fr":"Une semaine a sept jours. Apprenons leurs noms."},"learn":[{"i":"📅","t":{"en":"lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche: 7 days.","fr":"lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche : 7 jours."}},{"i":"🏫","t":{"en":"lundi = Monday. We go back to school.","fr":"Le lundi, on retourne à l'école."}},{"i":"🎉","t":{"en":"samedi = Saturday, dimanche = Sunday: the weekend.","fr":"Le samedi et le dimanche, c'est le week-end."}},{"i":"🗣️","t":{"en":"Aujourd'hui, c'est mardi. = Today is Tuesday.","fr":"« Aujourd'hui, c'est mardi. » Demain, ce sera mercredi."}}],"quiz":[{"q":{"en":"\"Mercredi\" is…","fr":"Quel jour vient après mardi ?"},"o":[{"en":"Wednesday","fr":"mercredi"},{"en":"Friday","fr":"jeudi"},{"en":"Sunday","fr":"lundi"}]},{"q":{"en":"Which day comes after \"vendredi\"?","fr":"Quel jour vient après vendredi ?"},"o":["samedi","lundi","jeudi"]},{"q":{"en":"How many days are in a week?","fr":"Combien de jours y a-t-il dans une semaine ?"},"o":["7","5","10"]}]};
 
   // 1. Start language from the app: lesson.html?lang=fr (default English).
-  var lang = new URLSearchParams(location.search).get('lang') === 'fr' ? 'fr' : 'en';
+  var appLang = (window.MYTUTOR && window.MYTUTOR.lang) || new URLSearchParams(location.search).get('lang');
+  var lang = appLang === 'fr' ? 'fr' : 'en';
   var UI = {
     en: { learn: '📖 Learn', practice: '✏️ Practice', listen: '🔊 Listen', next: 'Next ➜', right: 'Well done! ✔',
           wrong: 'Not quite. The answer is: ', done: 'You finished! 🎉', score: 'Score: ', again: '🔄 Try again',

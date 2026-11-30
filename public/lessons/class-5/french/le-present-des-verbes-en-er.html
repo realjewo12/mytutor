@@ -75,7 +75,8 @@ footer{font-size:14px;color:var(--muted);text-align:center;padding:16px}
   var D = {"title":{"en":"Present tense of -er verbs","fr":"Le présent des verbes en -er"},"intro":{"en":"Most French verbs end in -er. They follow the same pattern.","fr":"La plupart des verbes français se terminent par -er. Ils suivent le même modèle."},"learn":[{"i":"📝","t":{"en":"Many verbs end in -er: parler (to speak), chanter (to sing), jouer (to play).","fr":"Beaucoup de verbes se terminent par -er : parler, chanter, jouer."}},{"i":"✂️","t":{"en":"Remove -er to get the stem: parler → parl-.","fr":"On enlève -er pour trouver le radical : parler → parl-."}},{"i":"➕","t":{"en":"Endings: je parle, tu parles, il/elle parle, nous parlons, vous parlez, ils/elles parlent.","fr":"Terminaisons : je parle, tu parles, il/elle parle, nous parlons, vous parlez, ils/elles parlent."}},{"i":"⚽","t":{"en":"Nous jouons au football. = We play football.","fr":"Exemple : Nous jouons au football."}}],"quiz":[{"q":{"en":"nous ___ (chanter)","fr":"nous ___ (chanter)"},"o":["chantons","chantez","chante"]},{"q":{"en":"tu ___ (jouer)","fr":"tu ___ (jouer)"},"o":["joues","jouons","jouent"]},{"q":{"en":"ils ___ (parler)","fr":"ils ___ (parler)"},"o":["parlent","parlez","parle"]}]};
 
   // 1. Start language from the app: lesson.html?lang=fr (default English).
-  var lang = new URLSearchParams(location.search).get('lang') === 'fr' ? 'fr' : 'en';
+  var appLang = (window.MYTUTOR && window.MYTUTOR.lang) || new URLSearchParams(location.search).get('lang');
+  var lang = appLang === 'fr' ? 'fr' : 'en';
   var UI = {
     en: { learn: '📖 Learn', practice: '✏️ Practice', listen: '🔊 Listen', next: 'Next ➜', right: 'Well done! ✔',
           wrong: 'Not quite. The answer is: ', done: 'You finished! 🎉', score: 'Score: ', again: '🔄 Try again',

@@ -75,7 +75,8 @@ footer{font-size:14px;color:var(--muted);text-align:center;padding:16px}
   var D = {"title":{"en":"Tools we use","fr":"Les outils que nous utilisons"},"intro":{"en":"Tools help us do work more easily.","fr":"Les outils nous aident à travailler plus facilement."},"learn":[{"i":"🔨","t":{"en":"A hammer pushes nails into wood.","fr":"Un marteau enfonce les clous dans le bois."}},{"i":"✂️","t":{"en":"Scissors cut paper and cloth.","fr":"Les ciseaux coupent le papier et le tissu."}},{"i":"🧑‍🌾","t":{"en":"A hoe helps the farmer dig the soil.","fr":"La houe aide le cultivateur à creuser la terre."}},{"i":"⚠️","t":{"en":"Some tools are sharp. Use them with an adult.","fr":"Certains outils coupent. Utilise-les avec un adulte."}}],"quiz":[{"q":{"en":"Which tool cuts paper?","fr":"Quel outil coupe le papier ?"},"o":[{"en":"Scissors","fr":"Les ciseaux"},{"en":"Hammer","fr":"Le marteau"},{"en":"Spoon","fr":"La cuillère"}]},{"q":{"en":"A hammer is used with…","fr":"On utilise un marteau avec…"},"o":[{"en":"nails","fr":"des clous"},{"en":"water","fr":"de l'eau"},{"en":"paper","fr":"du papier"}]},{"q":{"en":"Sharp tools should be used…","fr":"Les outils tranchants s'utilisent…"},"o":[{"en":"with an adult","fr":"avec un adulte"},{"en":"while running","fr":"en courant"},{"en":"to play","fr":"pour jouer"}]}]};
 
   // 1. Start language from the app: lesson.html?lang=fr (default English).
-  var lang = new URLSearchParams(location.search).get('lang') === 'fr' ? 'fr' : 'en';
+  var appLang = (window.MYTUTOR && window.MYTUTOR.lang) || new URLSearchParams(location.search).get('lang');
+  var lang = appLang === 'fr' ? 'fr' : 'en';
   var UI = {
     en: { learn: '📖 Learn', practice: '✏️ Practice', listen: '🔊 Listen', next: 'Next ➜', right: 'Well done! ✔',
           wrong: 'Not quite. The answer is: ', done: 'You finished! 🎉', score: 'Score: ', again: '🔄 Try again',

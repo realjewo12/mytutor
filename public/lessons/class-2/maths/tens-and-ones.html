@@ -473,7 +473,7 @@ function newR(){ return { mistakes:0, wrong:[], done:false, busy:false }; }
 function newAct(){ return { step:0, done:[false,false,false,false,false], stepDone:false, finished:false, fb:null, tok:0,
   s1:{ gathered:0, taken:[], bundled:false }, b:newB(), r:newR() }; }
 function newQuiz(){ return { i:0, score:0, first:true, solved:false, tried:[], fb:null, results:[], complete:false }; }
-const S = { lang:'en', sound:true, unlocked:false, screen:'start', act:newAct(), quiz:null, hw:{}, say:null };
+const S = { lang: (function(){ var a = (window.MYTUTOR && window.MYTUTOR.lang) || new URLSearchParams(location.search).get('lang'); return a === 'fr' ? 'fr' : 'en'; })(), sound:true, unlocked:false, screen:'start', act:newAct(), quiz:null, hw:{}, say:null };
 
 /* ================= Voice ================= */
 let voices = [], speakTok = 0;

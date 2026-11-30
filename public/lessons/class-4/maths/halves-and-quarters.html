@@ -75,7 +75,8 @@ footer{font-size:14px;color:var(--muted);text-align:center;padding:16px}
   var D = {"title":{"en":"Halves and quarters","fr":"Les moitiés et les quarts"},"intro":{"en":"A fraction is a part of a whole cut into equal parts.","fr":"Une fraction est une partie d'un tout coupé en parts égales."},"learn":[{"i":"🍊","t":{"en":"Cut an orange into 2 equal parts: each part is one half (½).","fr":"Coupe une orange en 2 parts égales : chaque part est une moitié (½)."}},{"i":"🍕","t":{"en":"Cut into 4 equal parts: each part is one quarter (¼).","fr":"Coupe en 4 parts égales : chaque part est un quart (¼)."}},{"i":"🔢","t":{"en":"In ¾, the 4 (bottom) is the number of equal parts. The 3 (top) is how many we take.","fr":"Dans ¾, le 4 (en bas) est le nombre de parts égales. Le 3 (en haut) est le nombre de parts prises."}},{"i":"⚖️","t":{"en":"Two quarters make one half: 2/4 = 1/2.","fr":"Deux quarts font une moitié : 2/4 = 1/2."}}],"quiz":[{"q":{"en":"Half of 10 is…","fr":"La moitié de 10, c'est…"},"o":["5","2","20"]},{"q":{"en":"A cake is cut into 4 equal parts. You eat 1. What fraction did you eat?","fr":"Un gâteau est coupé en 4 parts égales. Tu en manges 1. Quelle fraction as-tu mangée ?"},"o":["¼","½","4"]},{"q":{"en":"Which fraction is the biggest?","fr":"Quelle fraction est la plus grande ?"},"o":["½","¼","⅛"]}]};
 
   // 1. Start language from the app: lesson.html?lang=fr (default English).
-  var lang = new URLSearchParams(location.search).get('lang') === 'fr' ? 'fr' : 'en';
+  var appLang = (window.MYTUTOR && window.MYTUTOR.lang) || new URLSearchParams(location.search).get('lang');
+  var lang = appLang === 'fr' ? 'fr' : 'en';
   var UI = {
     en: { learn: '📖 Learn', practice: '✏️ Practice', listen: '🔊 Listen', next: 'Next ➜', right: 'Well done! ✔',
           wrong: 'Not quite. The answer is: ', done: 'You finished! 🎉', score: 'Score: ', again: '🔄 Try again',

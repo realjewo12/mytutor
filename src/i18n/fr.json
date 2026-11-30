@@ -89,5 +89,6 @@
   "classHome.subjectsTitle": "Matières",
   "subject.back": "Matières",
   "subject.lessonCount": "{count} leçon(s)",
-  "subject.empty": "Pas encore de leçons dans cette matière."
+  "subject.empty": "Pas encore de leçons dans cette matière.",
+  "lesson.notSavedOffline": "Cette leçon n'est pas encore enregistrée sur ce téléphone. Ouvrez-la une fois avec internet, ensuite elle marchera aussi hors ligne."
 }

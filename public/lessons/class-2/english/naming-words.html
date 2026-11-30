@@ -75,7 +75,8 @@ footer{font-size:14px;color:var(--muted);text-align:center;padding:16px}
   var D = {"title":{"en":"Naming words (nouns)","fr":"Les noms (nouns)"},"intro":{"en":"A noun is a naming word. It names a person, a place, an animal or a thing.","fr":"Un nom (noun) désigne une personne, un lieu, un animal ou une chose."},"learn":[{"i":"👧","t":{"en":"Person: girl, teacher, Ngwa.","fr":"Une personne : girl (fille), teacher (enseignant), Ngwa."}},{"i":"🏠","t":{"en":"Place: school, market, Buea.","fr":"Un lieu : school (école), market (marché), Buea."}},{"i":"🐐","t":{"en":"Animal: goat, dog, hen.","fr":"Un animal : goat (chèvre), dog (chien), hen (poule)."}},{"i":"⚽","t":{"en":"Thing: ball, book, chair.","fr":"Une chose : ball (ballon), book (livre), chair (chaise)."}}],"quiz":[{"q":{"en":"Which word is a noun?","fr":"Quel mot est un nom (noun) ?"},"o":["market","run","happy"]},{"q":{"en":"\"The goat eats grass.\" Which word names an animal?","fr":"« The goat eats grass. » Quel mot désigne un animal ?"},"o":["goat","eats","the"]},{"q":{"en":"\"Buea\" names a…","fr":"« Buea » désigne un…"},"o":[{"en":"place","fr":"lieu"},{"en":"colour","fr":"couleur"},{"en":"action","fr":"action"}]}]};
 
   // 1. Start language from the app: lesson.html?lang=fr (default English).
-  var lang = new URLSearchParams(location.search).get('lang') === 'fr' ? 'fr' : 'en';
+  var appLang = (window.MYTUTOR && window.MYTUTOR.lang) || new URLSearchParams(location.search).get('lang');
+  var lang = appLang === 'fr' ? 'fr' : 'en';
   var UI = {
     en: { learn: '📖 Learn', practice: '✏️ Practice', listen: '🔊 Listen', next: 'Next ➜', right: 'Well done! ✔',
           wrong: 'Not quite. The answer is: ', done: 'You finished! 🎉', score: 'Score: ', again: '🔄 Try again',

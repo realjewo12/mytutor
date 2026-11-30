@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">MYTUTOR</string>
+    <string name="title_activity_main">MYTUTOR</string>
+    <string name="package_name">com.mboglabs.mytutor</string>
+    <string name="custom_url_scheme">com.mboglabs.mytutor</string>
+</resources>

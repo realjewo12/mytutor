@@ -34,7 +34,8 @@
 
   <script>
     // 1. Language from the app: lesson.html?lang=fr
-    var lang = new URLSearchParams(location.search).get('lang') === 'fr' ? 'fr' : 'en';
+    var appLang = (window.MYTUTOR && window.MYTUTOR.lang) || new URLSearchParams(location.search).get('lang');
+    var lang = appLang === 'fr' ? 'fr' : 'en';
     document.documentElement.lang = lang;
     var T = {
       en: { title: 'Hello! 👋', text: 'This page is a sample lesson.', star: '⭐ Tap me', stars: 'Stars: ',

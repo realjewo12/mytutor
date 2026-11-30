@@ -75,7 +75,8 @@ footer{font-size:14px;color:var(--muted);text-align:center;padding:16px}
   var D = {"title":{"en":"Family words in French","fr":"La famille"},"intro":{"en":"Let's name the members of the family in French.","fr":"Nommons les membres de la famille."},"learn":[{"i":"👨‍👩‍👧","t":{"en":"le père (papa) = father; la mère (maman) = mother","fr":"Le père (papa) et la mère (maman) sont les parents."}},{"i":"👫","t":{"en":"le frère = brother; la sœur = sister","fr":"Le frère et la sœur sont les enfants des mêmes parents."}},{"i":"👴","t":{"en":"le grand-père = grandfather; la grand-mère = grandmother","fr":"Le grand-père et la grand-mère sont les parents de nos parents."}},{"i":"🧒","t":{"en":"l'oncle = uncle; la tante = aunt; le cousin / la cousine = cousin","fr":"L'oncle et la tante ont des enfants : ce sont mes cousins et mes cousines."}}],"quiz":[{"q":{"en":"\"La sœur\" means…","fr":"La fille de mes parents est ma…"},"o":[{"en":"sister","fr":"sœur"},{"en":"mother","fr":"mère"},{"en":"aunt","fr":"tante"}]},{"q":{"en":"How do you say \"grandfather\" in French?","fr":"Le père de mon père est mon…"},"o":[{"en":"le grand-père","fr":"grand-père"},{"en":"l'oncle","fr":"oncle"},{"en":"le frère","fr":"frère"}]},{"q":{"en":"\"Ma tante\" is…","fr":"La sœur de ma mère est ma…"},"o":[{"en":"my aunt","fr":"tante"},{"en":"my uncle","fr":"cousine"},{"en":"my cousin","fr":"grand-mère"}]}]};
 
   // 1. Start language from the app: lesson.html?lang=fr (default English).
-  var lang = new URLSearchParams(location.search).get('lang') === 'fr' ? 'fr' : 'en';
+  var appLang = (window.MYTUTOR && window.MYTUTOR.lang) || new URLSearchParams(location.search).get('lang');
+  var lang = appLang === 'fr' ? 'fr' : 'en';
   var UI = {
     en: { learn: '📖 Learn', practice: '✏️ Practice', listen: '🔊 Listen', next: 'Next ➜', right: 'Well done! ✔',
           wrong: 'Not quite. The answer is: ', done: 'You finished! 🎉', score: 'Score: ', again: '🔄 Try again',

@@ -2,6 +2,8 @@
 // App entry point: prepares language, registers screens, starts the router.
 
 import './styles.css';
+import { registerOfflineCache } from './pwa.js';
+import { initNetwork, onNetworkChange } from './services/network.js';
 import { initI18n, t, onLangChange } from './i18n.js';
 import { addRoute, setGuard, startRouter, go, currentName } from './router.js';
 import { getCurrentAccount, reconnectIfNeeded } from './services/auth.js';
@@ -32,6 +34,7 @@ async function start() {
   document.getElementById('copyright-year').textContent = new Date().getFullYear();
 
   await initI18n();
+  await initNetwork(); // must come before any screen asks "online?"
 
   if (!isConfigured) {
     // .env is missing or incomplete: explain instead of failing silently.
@@ -73,18 +76,19 @@ async function start() {
     if (student && student.lang !== lang) await updateStudent(account.id, student.id, { lang });
   });
 
-  // Internet is back: reopen the online session if needed, then sync.
-  window.addEventListener('online', async () => {
-    const result = await reconnectIfNeeded();
-    if (result === 'signedOut') { go('welcome'); return; } // password changed on another phone
-    await syncNow();
-    if (currentName() === 'students') go('students'); // refresh status
-  });
-  window.addEventListener('offline', () => {
-    if (currentName() === 'students') go('students');
+  // Network comes back: reopen the online session if needed, then sync.
+  // Network lost: refresh the status shown on screen.
+  onNetworkChange(async (online) => {
+    if (online) {
+      const result = await reconnectIfNeeded();
+      if (result === 'signedOut') { go('welcome'); return; } // password changed on another phone
+      await syncNow();
+    }
+    if (['students', 'settings'].includes(currentName())) go(currentName()); // redraw status
   });
 
   startRouter();
+  registerOfflineCache(); // offline web app (built version only)
   syncSoon(); // catch up on anything left from last time
 }
 

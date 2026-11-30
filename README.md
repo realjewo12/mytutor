@@ -4,11 +4,15 @@
 
 MYTUTOR is an offline tutoring app for Cameroonian students (Anglophone and
 Francophone subsystems). This repository is the **shell**: accounts,
-students, class selection and a placeholder class home. Lessons are separate
-HTML files that are plugged in later (see `public/lessons/`).
+students, class selection and the class home where lessons are plugged in.
+Lessons are separate HTML files, grouped by class and subject (see `docs/LESSONS.md`).
+
+> **Status (30 November 2026): shell complete, steps 1–6 done and tested** in the
+> browser, as an installed web app, and as an Android app on an Android 15 phone
+> (including airplane mode). See [8. Next steps](#8-next-steps).
 
 **Stack:** plain JavaScript + [Vite](https://vite.dev) (web app / PWA),
-Supabase (online accounts), Capacitor (Android app, from step 6; iPhone later).
+Supabase (online accounts), Capacitor (Android app; iPhone later).
 
 **Model:** an **account** (parent / guardian: email + phone + password) has
 several **students**; each student has a name and a class.
@@ -22,7 +26,7 @@ several **students**; each student has a name and a class.
 | [Node.js](https://nodejs.org) | 22 LTS or newer (Vite 7 needs at least 20.19) | everything |
 | A code editor (VS Code is a good choice) | any | editing |
 | A free [Supabase](https://supabase.com) project | n/a | step 2 onwards |
-| [Android Studio](https://developer.android.com/studio) | latest | step 6 only (building the APK) |
+| [Android Studio](https://developer.android.com/studio) + Android SDK | latest | Android app (step 6b) |
 
 ## 2. Run the app locally
 
@@ -39,6 +43,17 @@ open the "Network" address (e.g. `http://172.20.10.2:5173`). If it does not
 load, open the port in the firewall (Ubuntu: `sudo ufw allow 5173`).
 
 Stop the server with `Ctrl + C`. **After editing `.env`, restart it.**
+
+## 2b. Build the offline web app
+
+```bash
+npm run build      # makes the final app in dist/ (+ the offline file list)
+npm run preview    # serves dist/ at http://localhost:4173
+```
+
+The offline cache only works in this **built** version (never in `npm run dev`,
+so your edits always show while developing). To put the web app online later,
+upload `dist/` to any static host with **HTTPS** (required for offline mode).
 
 ## 3. Set up Supabase (once)
 
@@ -123,6 +138,7 @@ src/services/offlineVault.js   offline password check (PBKDF2, never the passwor
 src/services/students.js       students saved on this phone (works offline)
 src/services/sync.js           sends / receives students to / from Supabase
 src/services/landing.js        which screen to open after login
+src/services/network.js        online / offline detection (works inside the Android app)
 src/services/lessons.js        reads a class's subjects and lessons (manifest)
 src/services/lessonsValidate.js  manifest rules (safe file paths only)
 src/services/validation.js     email / phone / password checks
@@ -131,6 +147,14 @@ src/services/storage.js        everything saved on the device
 src/screens/                   welcome, signup, login, students, addStudent,
                                chooseClass, classHome, subject, lesson, settings
 src/styles.css                 neutral shell styles
+src/pwa.js                     turns on the offline cache (built web app only)
+public/sw.js                   the offline cache (service worker)
+public/manifest.webmanifest    name + icons for "Install app"
+public/icons/                  web app icons (chalkboard "M")
+assets/logo/                   original logo image
+capacitor.config.json          Android app settings (app id com.mboglabs.mytutor)
+android/                       the Android project (created by npx cap add android)
+scripts/precache.mjs           lists the files to keep offline (runs during npm run build)
 ```
 
 ## 6. Build progress
@@ -140,7 +164,18 @@ src/styles.css                 neutral shell styles
 - [x] **Step 3: offline login + several accounts per device**
 - [x] **Step 4: students ("Who is learning?") + class selection + sync**
 - [x] **Step 5: class home + lesson plug-in (sandboxed), settings menu, `docs/LESSONS.md`**
-- [ ] Step 6: offline web app (PWA) + Android APK
+- [x] **Step 6a: offline web app (PWA): installable, works in airplane mode**
+- [x] **Step 6b: Android app (Capacitor): tested on an Android 15 phone, airplane mode OK,
+  real online/offline detection (Network plugin), chalkboard logo + splash screen**
+
+**All "done when" checks pass:**
+
+| Check | Result |
+|---|---|
+| Run the app locally from this README | ✅ |
+| Sign up, choose "Class 1" or "6e", see the class home | ✅ |
+| Airplane mode → log in → land on the chosen class (Android app) | ✅ |
+| Add a class to `classes.json` → it appears without code changes | ✅ (Android app: after `npm run android`) |
 
 ## 7. How to test
 
@@ -232,3 +267,105 @@ To simulate airplane mode: DevTools (F12) → **Network** tab → throttling men
 6. Switch to **Français** in the menu, reopen the lesson: it starts in French.
 7. Break `public/lessons/class-1/manifest.json` (remove a comma): the class home
    shows a clear error; `npm run check:lessons` too. Undo afterwards.
+
+### Step 6a: offline web app
+
+1. `npm run build` → the last lines say `✔ offline cache list: version …, N files`.
+2. `npm run preview` → open **http://localhost:4173**, log in, choose a student,
+   open the sample lesson once.
+3. DevTools (F12) → **Application → Service workers**: `sw.js` is "activated and running".
+4. **Network → Offline**, then **reload the page**: the app still opens. Log in
+   offline → you land on your class. The sample lesson opens; it starts in the
+   app language; its security check still says "blocked ✔".
+5. Still offline, a lesson never opened before → "not saved on this phone yet".
+6. **Install it:** in Chrome's address bar (or menu ⋮ → "Install MYTUTOR" /
+   "Add to Home screen" on a phone), the app opens in its own window with the M icon.
+7. After changing code: `npm run build` again → reload twice → the new version is used.
+
+### Step 6b: Android app (APK)
+
+**One-time setup** (needs internet; the first Android build downloads a few hundred MB):
+
+```bash
+npm install @capacitor/core @capacitor/android @capacitor/network
+npm install -D @capacitor/cli
+npm run build
+npx cap add android        # creates the android/ folder (commit it to git)
+```
+
+**Every time you change the app** (code, classes.json, lessons), with the phone
+plugged in (`adb devices` shows `device`):
+
+```bash
+npm run android            # build + copy into the Android project + install and open on the phone
+```
+
+Or step by step / with Android Studio:
+
+```bash
+npm run android:sync       # build + copy into the Android project
+npm run android:open       # opens Android Studio → choose your phone at the top → Run ▶
+```
+
+If `android:open` says it cannot find Android Studio (snap install), add this
+line to `~/.bashrc`, then `source ~/.bashrc`:
+
+```bash
+export CAPACITOR_ANDROID_STUDIO_PATH=/snap/bin/android-studio
+```
+
+**The APK file** (to share for testing, e.g. by Xender/WhatsApp/Bluetooth):
+`android/app/build/outputs/apk/debug/app-debug.apk` (made by `npm run android` or by
+Android Studio → Build → Build APK(s)). It is a *debug* APK: fine for testing; a signed
+*release* APK for real users is a later step.
+
+Notes:
+- `capacitor.config.json`: app id `com.mboglabs.mytutor`, name `MYTUTOR`. **Never change the
+  app id after publishing** (it is the app's identity on phones and in the Play Store).
+- The `.env` values are built into the app (the public key only; never the service_role key).
+- In the app, all lessons in `public/lessons/` are inside the APK: they work offline from the start.
+- `webContentsDebuggingEnabled: true` lets you inspect the app from Chrome
+  (`chrome://inspect` on the computer). Set it to `false` for the public release.
+
+**Test on the phone:**
+1. The app opens with the MYTUTOR icon; sign up or log in (online).
+2. Add a student, choose Class 1, open the sample lesson: security check "blocked ✔".
+3. Turn on **airplane mode**, close the app completely (swipe it away), reopen it:
+   log in → you land on the student's class. Lessons still open.
+4. The phone's **Back** button goes up one level (lesson → subject → class home).
+5. Turn airplane mode off: the students screen shows "● Online" again.
+6. The top of the screen is not hidden under the status bar / camera, and the
+   bottom is not under the gesture bar.
+
+**If something goes wrong:**
+- First build very slow or "Could not resolve…": Gradle is downloading its tools
+  (a few hundred MB, once). Keep the internet on and run it again.
+- `JAVA_HOME is set to an invalid directory`: check `echo $JAVA_HOME` →
+  `/snap/android-studio/current/jbr`.
+- White screen in the app: on the computer open `chrome://inspect` → your phone →
+  **inspect** MYTUTOR → Console shows the error. Send it to me.
+
+### App logo (chalkboard "M")
+
+- Source image: `assets/logo/mytutor-icon-source.png`.
+- Web app icons: `public/icons/` (icon-192, icon-512, icon-maskable-512, apple-touch-icon).
+- Android launcher icons + splash screens: `android/app/src/main/res/` (mipmap-*, drawable-*,
+  values/ic_launcher_background.xml). They are saved in Git: if the `android/` folder is
+  ever recreated with `npx cap add android`, restore them with:
+  `git checkout -- android/app/src/main/res`
+
+## 8. Next steps
+
+The shell is ready for **testing with a few families**. Before real users, in this order:
+
+| # | Next step | Why |
+|---|---|---|
+| 1 | **Password reset** (by email now, by SMS later) and the decision on **email confirmation** | Children and parents will forget passwords; today there is no way back into a forgotten account. |
+| 2 | **Privacy notice + parent consent** at sign-up (check Cameroon's personal data protection rules) | The app stores data about children (first name, class) and parents' contact details. |
+| 3 | **Phone verification by SMS** | Today anyone can register someone else's phone number. |
+| 4 | **Release build**: signed release APK (keystore kept safe), `webContentsDebuggingEnabled: false` | The current APK is a *debug* version, fine for testing only. Needed for sharing widely or for the Play Store. |
+| 5 | **Your lessons**: add Class 1–2 lessons under `public/lessons/` and remove the sample `test` subject | See `docs/LESSONS.md`. Update section M9A of the Level 1 / Level 2 prompts so lessons read `window.MYTUTOR.lang`, then `?lang=`. |
+
+**Also planned:** iPhone app (Capacitor iOS; device storage switched to Capacitor Preferences) ·
+later features from the original plan, out of scope for the shell: lesson downloads,
+progress tracking, payment (first 10 lessons free), teacher dashboard, AI features.

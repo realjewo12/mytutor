@@ -75,7 +75,8 @@ footer{font-size:14px;color:var(--muted);text-align:center;padding:16px}
   var D = {"title":{"en":"Percentages","fr":"Les pourcentages"},"intro":{"en":"Percentages are everywhere: marks, prices, discounts.","fr":"Les pourcentages sont partout : notes, prix, réductions."},"learn":[{"i":"💯","t":{"en":"Per cent (%) means \"out of 100\". 25% = 25 out of 100.","fr":"Pour cent (%) veut dire « sur 100 ». 25 % = 25 sur 100."}},{"i":"🔢","t":{"en":"50% = ½, 25% = ¼, 10% = 1/10.","fr":"50 % = ½, 25 % = ¼, 10 % = 1/10."}},{"i":"🧮","t":{"en":"10% of 2,000 FCFA = 2,000 ÷ 10 = 200 FCFA.","fr":"10 % de 2 000 FCFA = 2 000 ÷ 10 = 200 FCFA."}},{"i":"🏷️","t":{"en":"A bag costs 1,000 FCFA with a 20% discount: 20% of 1,000 = 200, so it costs 800 FCFA.","fr":"Un sac coûte 1 000 FCFA avec une réduction de 20 % : 20 % de 1 000 = 200, il coûte donc 800 FCFA."}}],"quiz":[{"q":{"en":"50% of 600 is…","fr":"50 % de 600, c'est…"},"o":["300","50","600"]},{"q":{"en":"What is 10% of 5,000 FCFA?","fr":"Combien font 10 % de 5 000 FCFA ?"},"o":["500 FCFA","50 FCFA","5 000 FCFA"]},{"q":{"en":"A pupil scores 18 out of 20. What percentage is that?","fr":"Un élève a 18 sur 20. Quel pourcentage est-ce ?"},"o":[{"en":"90%","fr":"90 %"},{"en":"18%","fr":"18 %"},{"en":"80%","fr":"80 %"}]}]};
 
   // 1. Start language from the app: lesson.html?lang=fr (default English).
-  var lang = new URLSearchParams(location.search).get('lang') === 'fr' ? 'fr' : 'en';
+  var appLang = (window.MYTUTOR && window.MYTUTOR.lang) || new URLSearchParams(location.search).get('lang');
+  var lang = appLang === 'fr' ? 'fr' : 'en';
   var UI = {
     en: { learn: '📖 Learn', practice: '✏️ Practice', listen: '🔊 Listen', next: 'Next ➜', right: 'Well done! ✔',
           wrong: 'Not quite. The answer is: ', done: 'You finished! 🎉', score: 'Score: ', again: '🔄 Try again',

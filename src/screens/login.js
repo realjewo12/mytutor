@@ -7,6 +7,7 @@ import { landingScreen } from '../services/landing.js';
 import { syncWithTimeout } from '../services/sync.js';
 import { go, getParams } from '../router.js';
 import { logIn } from '../services/auth.js';
+import { isOnline } from '../services/network.js';
 
 export function loginScreen(container) {
   const identifier = field({
@@ -59,7 +60,7 @@ export function loginScreen(container) {
       languageToggle(),
     ),
     el('h1', {}, t('login.title')),
-    navigator.onLine ? null : el('p', { class: 'notice' }, t('login.offlineNotice')),
+    isOnline() ? null : el('p', { class: 'notice' }, t('login.offlineNotice')),
     form,
     el('p', { class: 'switch-link' },
       t('login.noAccount'), ' ',

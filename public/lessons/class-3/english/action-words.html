@@ -75,7 +75,8 @@ footer{font-size:14px;color:var(--muted);text-align:center;padding:16px}
   var D = {"title":{"en":"Action words (verbs)","fr":"Les verbes (action words)"},"intro":{"en":"A verb tells us what someone or something does.","fr":"Un verbe dit ce que fait quelqu'un ou quelque chose."},"learn":[{"i":"🏃","t":{"en":"A verb is an action word: run, jump, eat, write.","fr":"Un verbe est un mot d'action : run (courir), jump (sauter), eat (manger), write (écrire)."}},{"i":"⚽","t":{"en":"\"Ngwa kicks the ball.\" The verb is kicks.","fr":"« Ngwa kicks the ball. » Le verbe est kicks (frappe)."}},{"i":"📖","t":{"en":"\"We read books.\" The verb is read.","fr":"« We read books. » Le verbe est read (lisons)."}},{"i":"❓","t":{"en":"Ask: what is the person doing? That word is the verb.","fr":"Demande-toi : que fait la personne ? Ce mot est le verbe."}}],"quiz":[{"q":{"en":"Which word is a verb?","fr":"Quel mot est un verbe ?"},"o":["swim","table","green"]},{"q":{"en":"\"The baby sleeps.\" The verb is…","fr":"« The baby sleeps. » Le verbe est…"},"o":["sleeps","baby","the"]},{"q":{"en":"Which sentence has the verb \"sing\"?","fr":"Quelle phrase contient le verbe « sing » ?"},"o":["We sing songs.","We like songs.","Songs are nice."]}]};
 
   // 1. Start language from the app: lesson.html?lang=fr (default English).
-  var lang = new URLSearchParams(location.search).get('lang') === 'fr' ? 'fr' : 'en';
+  var appLang = (window.MYTUTOR && window.MYTUTOR.lang) || new URLSearchParams(location.search).get('lang');
+  var lang = appLang === 'fr' ? 'fr' : 'en';
   var UI = {
     en: { learn: '📖 Learn', practice: '✏️ Practice', listen: '🔊 Listen', next: 'Next ➜', right: 'Well done! ✔',
           wrong: 'Not quite. The answer is: ', done: 'You finished! 🎉', score: 'Score: ', again: '🔄 Try again',

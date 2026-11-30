@@ -75,7 +75,8 @@ footer{font-size:14px;color:var(--muted);text-align:center;padding:16px}
   var D = {"title":{"en":"The four cardinal points","fr":"Les quatre points cardinaux"},"intro":{"en":"Cardinal points help us find our way.","fr":"Les points cardinaux nous aident à nous orienter."},"learn":[{"i":"🧭","t":{"en":"There are four cardinal points: North, South, East and West.","fr":"Il y a quatre points cardinaux : le Nord, le Sud, l'Est et l'Ouest."}},{"i":"🌅","t":{"en":"The sun rises in the East.","fr":"Le soleil se lève à l'Est."}},{"i":"🌇","t":{"en":"The sun sets in the West.","fr":"Le soleil se couche à l'Ouest."}},{"i":"🗺️","t":{"en":"On most maps, North is at the top.","fr":"Sur la plupart des cartes, le Nord est en haut."}}],"quiz":[{"q":{"en":"Where does the sun rise?","fr":"Où le soleil se lève-t-il ?"},"o":[{"en":"In the East","fr":"À l'Est"},{"en":"In the West","fr":"À l'Ouest"},{"en":"In the North","fr":"Au Nord"}]},{"q":{"en":"On a map, North is usually…","fr":"Sur une carte, le Nord est souvent…"},"o":[{"en":"at the top","fr":"en haut"},{"en":"at the bottom","fr":"en bas"},{"en":"on the left","fr":"à gauche"}]},{"q":{"en":"The opposite of East is…","fr":"Le contraire de l'Est est…"},"o":[{"en":"West","fr":"l'Ouest"},{"en":"North","fr":"le Nord"},{"en":"South","fr":"le Sud"}]}]};
 
   // 1. Start language from the app: lesson.html?lang=fr (default English).
-  var lang = new URLSearchParams(location.search).get('lang') === 'fr' ? 'fr' : 'en';
+  var appLang = (window.MYTUTOR && window.MYTUTOR.lang) || new URLSearchParams(location.search).get('lang');
+  var lang = appLang === 'fr' ? 'fr' : 'en';
   var UI = {
     en: { learn: '📖 Learn', practice: '✏️ Practice', listen: '🔊 Listen', next: 'Next ➜', right: 'Well done! ✔',
           wrong: 'Not quite. The answer is: ', done: 'You finished! 🎉', score: 'Score: ', again: '🔄 Try again',
