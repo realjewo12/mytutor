@@ -1,0 +1,72 @@
+<!doctype html>
+<!--
+  SAMPLE LESSON: shows how a lesson is plugged into MYTUTOR. Delete it when
+  your real Class 1 lessons are ready (and remove it from manifest.json).
+  © MBOGLABS. All rights reserved.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="MBOGLABS">
+  <meta name="copyright" content="© MBOGLABS. All rights reserved.">
+  <title>Sample lesson</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; background: #fffbea; color: #1f2937; font-size: 22px; }
+    h1 { font-size: 32px; }
+    button { font: inherit; min-height: 64px; padding: 8px 24px; border-radius: 16px; border: 3px solid #1f2937; background: #fde68a; }
+    .check { font-size: 16px; background: #fff; border: 1px solid #d1d5db; border-radius: 12px; padding: 12px; margin-top: 24px; }
+    footer { font-size: 14px; color: #6b7280; margin-top: 32px; }
+  </style>
+</head>
+<body>
+  <h1 id="title"></h1>
+  <p id="text"></p>
+  <button id="star" type="button"></button>
+  <p id="stars" aria-live="polite"></p>
+
+  <div class="check">
+    <strong id="check-title"></strong>
+    <ul id="check-list"></ul>
+  </div>
+
+  <footer>© <span id="year"></span> MBOGLABS. All rights reserved.</footer>
+
+  <script>
+    // 1. Language from the app: lesson.html?lang=fr
+    var lang = new URLSearchParams(location.search).get('lang') === 'fr' ? 'fr' : 'en';
+    document.documentElement.lang = lang;
+    var T = {
+      en: { title: 'Hello! 👋', text: 'This page is a sample lesson.', star: '⭐ Tap me', stars: 'Stars: ',
+            check: 'Security check (for the developer)', parent: 'Read the app\'s data', own: 'Own storage (localStorage)',
+            blocked: 'blocked ✔ (good)', open: 'OPEN ✘ (problem!)', none: 'not available (expected; lessons must work without it)' },
+      fr: { title: 'Bonjour ! 👋', text: 'Cette page est une leçon exemple.', star: '⭐ Touche-moi', stars: 'Étoiles : ',
+            check: 'Vérification de sécurité (pour le développeur)', parent: 'Lire les données de l\'app', own: 'Stockage propre (localStorage)',
+            blocked: 'bloqué ✔ (bien)', open: 'OUVERT ✘ (problème !)', none: 'indisponible (normal ; la leçon doit marcher sans)' }
+    }[lang];
+    document.getElementById('title').textContent = T.title;
+    document.getElementById('text').textContent = T.text;
+    document.getElementById('star').textContent = T.star;
+    document.getElementById('check-title').textContent = T.check;
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // 2. A tiny activity (state in a variable, not in storage).
+    var count = 0;
+    document.getElementById('star').addEventListener('click', function () {
+      count += 1;
+      document.getElementById('stars').textContent = T.stars + '⭐'.repeat(count);
+    });
+
+    // 3. Security check: the lesson must NOT be able to read the app's login data.
+    function test(fn) { try { fn(); return true; } catch (e) { return false; } }
+    var canReadApp = test(function () { return window.parent.localStorage.getItem('mytutor:accounts'); });
+    var hasOwnStorage = test(function () { localStorage.setItem('x', '1'); });
+    var list = document.getElementById('check-list');
+    [[T.parent, canReadApp ? T.open : T.blocked], [T.own, hasOwnStorage ? T.open : T.none]].forEach(function (row) {
+      var li = document.createElement('li');
+      li.textContent = row[0] + ': ' + row[1];
+      list.appendChild(li);
+    });
+  </script>
+</body>
+</html>

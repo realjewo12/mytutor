@@ -1,0 +1,24 @@
+{
+  "version": 2,
+  "subjects": [
+    {
+      "id": "maths",
+      "name": { "en": "Mathematics", "fr": "Mathématiques" },
+      "icon": "🔢",
+      "lessons": []
+    },
+    {
+      "id": "test",
+      "name": { "en": "Test (delete me)", "fr": "Test (à supprimer)" },
+      "icon": "🧪",
+      "lessons": [
+        {
+          "id": "sample-hello",
+          "title": { "en": "Sample lesson", "fr": "Leçon exemple" },
+          "file": "sample-hello.html",
+          "icon": "👋"
+        }
+      ]
+    }
+  ]
+}

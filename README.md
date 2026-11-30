@@ -106,8 +106,10 @@ Check your edit with `npm run check:classes`, then reload the app.
 ```
 index.html                     page skeleton + copyright footer
 public/config/classes.json     ✏️ class list you edit
-public/lessons/                🔌 your lesson HTML files (later)
+public/lessons/<class-id>/     🔌 manifest.json + one folder per subject with your HTML lessons
 scripts/check-classes.mjs      validates classes.json
+scripts/check-lessons.mjs      validates every class's lessons (npm run check:lessons)
+docs/LESSONS.md                how to plug your lessons in
 supabase/migrations/           database tables + security rules (run in SQL Editor)
 supabase/functions/            server function for phone login
 src/main.js                    start-up: language, screens, login guard
@@ -121,11 +123,13 @@ src/services/offlineVault.js   offline password check (PBKDF2, never the passwor
 src/services/students.js       students saved on this phone (works offline)
 src/services/sync.js           sends / receives students to / from Supabase
 src/services/landing.js        which screen to open after login
+src/services/lessons.js        reads a class's subjects and lessons (manifest)
+src/services/lessonsValidate.js  manifest rules (safe file paths only)
 src/services/validation.js     email / phone / password checks
 src/services/classes.js        loads classes.json
 src/services/storage.js        everything saved on the device
 src/screens/                   welcome, signup, login, students, addStudent,
-                               chooseClass, classHome
+                               chooseClass, classHome, subject, lesson, settings
 src/styles.css                 neutral shell styles
 ```
 
@@ -135,7 +139,7 @@ src/styles.css                 neutral shell styles
 - [x] **Step 2: Supabase + online sign up / log in (email or phone) / log out**
 - [x] **Step 3: offline login + several accounts per device**
 - [x] **Step 4: students ("Who is learning?") + class selection + sync**
-- [ ] Step 5: class home placeholder, settings, lesson plug-in guide
+- [x] **Step 5: class home + lesson plug-in (sandboxed), settings menu, `docs/LESSONS.md`**
 - [ ] Step 6: offline web app (PWA) + Android APK
 
 ## 7. How to test
@@ -212,3 +216,19 @@ To simulate airplane mode: DevTools (F12) → **Network** tab → throttling men
    to the Anglophone list, reload → it appears in the class grid. Remove `6e`,
    reload, open a 6e student → "The class saved before is no longer available".
    (Undo your edits afterwards.)
+
+### Step 5: lessons and menu
+
+1. Choose a student in **Class 1**: the class home shows two subjects,
+   **🔢 Mathematics (0 lessons)** and **🧪 Test (1 lesson)**.
+2. Mathematics → "No lessons in this subject yet". Back → **Test** → **Sample lesson**:
+   it fills the screen with a "← Test" bar. Tap ⭐ a few times.
+   Its **Security check** must say *"Read the app's data: blocked ✔"*.
+3. The top bar or the browser/phone **Back** button goes up one level: lesson →
+   subject → class home.
+4. A class without lessons (e.g. CP) says "No lessons for CP yet".
+5. **⚙️ Menu**: change class, switch student, remove a student (confirm),
+   language, "Save now", log out, remove this account from the phone.
+6. Switch to **Français** in the menu, reopen the lesson: it starts in French.
+7. Break `public/lessons/class-1/manifest.json` (remove a comma): the class home
+   shows a clear error; `npm run check:lessons` too. Undo afterwards.

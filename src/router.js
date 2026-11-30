@@ -58,6 +58,7 @@ async function render() {
   }
   const app = document.getElementById('app');
   app.replaceChildren(); // clear the previous screen
+  document.body.classList.remove('lesson-mode'); // only the lesson screen turns it on
   try {
     await routes[name](app);
   } catch (err) {

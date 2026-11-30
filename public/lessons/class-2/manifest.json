@@ -1,0 +1,31 @@
+{
+  "version": 2,
+  "subjects": [
+    {
+      "id": "maths",
+      "name": { "en": "Mathematics", "fr": "Mathématiques" },
+      "icon": "🔢",
+      "lessons": [
+        {
+          "id": "tens-and-ones",
+          "title": { "en": "Tens and Ones", "fr": "Dizaines et unités" },
+          "file": "tens-and-ones.html",
+          "icon": "🔢"
+        }
+      ]
+    },
+    {
+      "id": "test",
+      "name": { "en": "Test (delete me)", "fr": "Test (à supprimer)" },
+      "icon": "🧪",
+      "lessons": [
+        {
+          "id": "sample-hello",
+          "title": { "en": "Sample lesson", "fr": "Leçon exemple" },
+          "file": "sample-hello.html",
+          "icon": "👋"
+        }
+      ]
+    }
+  ]
+}

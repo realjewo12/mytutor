@@ -16,11 +16,16 @@ import { studentsScreen } from './screens/students.js';
 import { addStudentScreen } from './screens/addStudent.js';
 import { chooseClassScreen } from './screens/chooseClass.js';
 import { classHomeScreen } from './screens/classHome.js';
+import { subjectScreen } from './screens/subject.js';
+import { lessonScreen } from './screens/lesson.js';
+import { settingsScreen } from './screens/settings.js';
 
 // Screens anyone can see. Every other screen needs a logged-in account.
 const PUBLIC_SCREENS = ['welcome', 'login', 'signup'];
 // Screens that also need a chosen student.
-const STUDENT_SCREENS = ['choose-class', 'class-home'];
+const STUDENT_SCREENS = ['choose-class', 'class-home', 'subject', 'lesson', 'settings'];
+// Screens that need the student's class to still exist in classes.json.
+const CLASS_SCREENS = ['class-home', 'subject', 'lesson', 'settings'];
 
 async function start() {
   // Auto-updating copyright year in the footer.
@@ -40,7 +45,9 @@ async function start() {
   addRoute('add-student', addStudentScreen);
   addRoute('choose-class', chooseClassScreen);
   addRoute('class-home', classHomeScreen);
-  // Coming in step 5: settings.
+  addRoute('subject', subjectScreen);
+  addRoute('lesson', lessonScreen);
+  addRoute('settings', settingsScreen);
 
   // Runs before every screen. Everything here reads the phone only: works offline.
   setGuard(async (screen) => {
@@ -51,7 +58,7 @@ async function start() {
     if (STUDENT_SCREENS.includes(screen)) {
       const student = await getCurrentStudent(account.id);
       if (!student) return 'students';
-      if (screen === 'class-home' && !(await hasValidClass(student))) return 'choose-class';
+      if (CLASS_SCREENS.includes(screen) && !(await hasValidClass(student))) return 'choose-class';
     }
     return null; // stay
   });
