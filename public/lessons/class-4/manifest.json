@@ -1,0 +1,135 @@
+{
+  "version": 2,
+  "subjects": [
+    {
+      "id": "maths",
+      "name": { "en": "Mathematics", "fr": "Mathématiques" },
+      "icon": "🔢",
+      "lessons": [
+        {
+          "id": "halves-and-quarters",
+          "title": { "en": "Halves and quarters", "fr": "Les moitiés et les quarts" },
+          "file": "halves-and-quarters.html",
+          "icon": "🍕"
+        }
+      ]
+    },
+    {
+      "id": "french",
+      "name": { "en": "French", "fr": "Français" },
+      "icon": "💬",
+      "lessons": [
+        {
+          "id": "la-famille",
+          "title": { "en": "Family words in French", "fr": "La famille" },
+          "file": "la-famille.html",
+          "icon": "👪"
+        }
+      ]
+    },
+    {
+      "id": "ict",
+      "name": { "en": "ICT", "fr": "TIC (Informatique)" },
+      "icon": "💻",
+      "lessons": [
+        {
+          "id": "input-and-output-devices",
+          "title": { "en": "Input and output devices", "fr": "Les périphériques d'entrée et de sortie" },
+          "file": "input-and-output-devices.html",
+          "icon": "🖨️"
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "name": { "en": "History", "fr": "Histoire" },
+      "icon": "🏛️",
+      "lessons": [
+        {
+          "id": "independence-and-reunification",
+          "title": { "en": "Independence and reunification", "fr": "Indépendance et réunification" },
+          "file": "independence-and-reunification.html",
+          "icon": "🕊️"
+        }
+      ]
+    },
+    {
+      "id": "geography",
+      "name": { "en": "Geography", "fr": "Géographie" },
+      "icon": "🌍",
+      "lessons": [
+        {
+          "id": "regions-of-cameroon",
+          "title": { "en": "The ten regions of Cameroon", "fr": "Les dix régions du Cameroun" },
+          "file": "regions-of-cameroon.html",
+          "icon": "🗺️"
+        }
+      ]
+    },
+    {
+      "id": "english",
+      "name": { "en": "English", "fr": "Anglais" },
+      "icon": "🔤",
+      "lessons": [
+        {
+          "id": "describing-words",
+          "title": { "en": "Describing words (adjectives)", "fr": "Les adjectifs (describing words)" },
+          "file": "describing-words.html",
+          "icon": "🎨"
+        }
+      ]
+    },
+    {
+      "id": "civics",
+      "name": { "en": "Civics", "fr": "Éducation civique" },
+      "icon": "🤝",
+      "lessons": [
+        {
+          "id": "rights-and-duties-of-the-child",
+          "title": { "en": "Rights and duties of the child", "fr": "Droits et devoirs de l'enfant" },
+          "file": "rights-and-duties-of-the-child.html",
+          "icon": "🧒"
+        }
+      ]
+    },
+    {
+      "id": "health-education",
+      "name": { "en": "Health Education", "fr": "Éducation à la santé" },
+      "icon": "🩺",
+      "lessons": [
+        {
+          "id": "preventing-malaria",
+          "title": { "en": "Preventing malaria", "fr": "Prévenir le paludisme" },
+          "file": "preventing-malaria.html",
+          "icon": "🦟"
+        }
+      ]
+    },
+    {
+      "id": "environmental-education",
+      "name": { "en": "Environmental Education", "fr": "Éducation environnementale" },
+      "icon": "🌱",
+      "lessons": [
+        {
+          "id": "reduce-reuse-recycle",
+          "title": { "en": "Reduce, reuse, recycle", "fr": "Réduire, réutiliser, recycler" },
+          "file": "reduce-reuse-recycle.html",
+          "icon": "♻️"
+        }
+      ]
+    },
+    {
+      "id": "technology",
+      "name": { "en": "Technology & Engineering", "fr": "Technologie et ingénierie" },
+      "icon": "⚙️",
+      "lessons": [
+        {
+          "id": "simple-electric-circuit",
+          "title": { "en": "A simple electric circuit", "fr": "Un circuit électrique simple" },
+          "file": "simple-electric-circuit.html",
+          "icon": "💡"
+        }
+      ]
+    }
+  ]
+}

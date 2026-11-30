@@ -5,7 +5,137 @@
       "id": "maths",
       "name": { "en": "Mathematics", "fr": "Mathématiques" },
       "icon": "🔢",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "counting-to-10",
+          "title": { "en": "Counting to 10", "fr": "Compter jusqu'à 10" },
+          "file": "counting-to-10.html",
+          "icon": "🔟"
+        },
+        {
+          "id": "shapes",
+          "title": { "en": "Shapes around us", "fr": "Les formes autour de nous" },
+          "file": "shapes.html",
+          "icon": "🔺"
+        }
+      ]
+    },
+    {
+      "id": "french",
+      "name": { "en": "French", "fr": "Français" },
+      "icon": "💬",
+      "lessons": [
+        {
+          "id": "les-salutations",
+          "title": { "en": "Greetings in French", "fr": "Les salutations" },
+          "file": "les-salutations.html",
+          "icon": "👋"
+        }
+      ]
+    },
+    {
+      "id": "ict",
+      "name": { "en": "ICT", "fr": "TIC (Informatique)" },
+      "icon": "💻",
+      "lessons": [
+        {
+          "id": "parts-of-a-computer",
+          "title": { "en": "Parts of a computer", "fr": "Les parties d'un ordinateur" },
+          "file": "parts-of-a-computer.html",
+          "icon": "🖥️"
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "name": { "en": "History", "fr": "Histoire" },
+      "icon": "🏛️",
+      "lessons": [
+        {
+          "id": "my-family",
+          "title": { "en": "My family", "fr": "Ma famille" },
+          "file": "my-family.html",
+          "icon": "👪"
+        }
+      ]
+    },
+    {
+      "id": "geography",
+      "name": { "en": "Geography", "fr": "Géographie" },
+      "icon": "🌍",
+      "lessons": [
+        {
+          "id": "my-school",
+          "title": { "en": "My school", "fr": "Mon école" },
+          "file": "my-school.html",
+          "icon": "🏫"
+        }
+      ]
+    },
+    {
+      "id": "english",
+      "name": { "en": "English", "fr": "Anglais" },
+      "icon": "🔤",
+      "lessons": [
+        {
+          "id": "the-alphabet",
+          "title": { "en": "The alphabet", "fr": "L'alphabet" },
+          "file": "the-alphabet.html",
+          "icon": "🔤"
+        }
+      ]
+    },
+    {
+      "id": "civics",
+      "name": { "en": "Civics", "fr": "Éducation civique" },
+      "icon": "🤝",
+      "lessons": [
+        {
+          "id": "good-manners",
+          "title": { "en": "Good manners", "fr": "Les bonnes manières" },
+          "file": "good-manners.html",
+          "icon": "🙏"
+        }
+      ]
+    },
+    {
+      "id": "health-education",
+      "name": { "en": "Health Education", "fr": "Éducation à la santé" },
+      "icon": "🩺",
+      "lessons": [
+        {
+          "id": "washing-hands",
+          "title": { "en": "Washing my hands", "fr": "Je me lave les mains" },
+          "file": "washing-hands.html",
+          "icon": "🧼"
+        }
+      ]
+    },
+    {
+      "id": "environmental-education",
+      "name": { "en": "Environmental Education", "fr": "Éducation environnementale" },
+      "icon": "🌱",
+      "lessons": [
+        {
+          "id": "clean-surroundings",
+          "title": { "en": "Keeping our surroundings clean", "fr": "Garder notre environnement propre" },
+          "file": "clean-surroundings.html",
+          "icon": "🗑️"
+        }
+      ]
+    },
+    {
+      "id": "technology",
+      "name": { "en": "Technology & Engineering", "fr": "Technologie et ingénierie" },
+      "icon": "⚙️",
+      "lessons": [
+        {
+          "id": "simple-tools",
+          "title": { "en": "Tools we use", "fr": "Les outils que nous utilisons" },
+          "file": "simple-tools.html",
+          "icon": "🔨"
+        }
+      ]
     },
     {
       "id": "test",

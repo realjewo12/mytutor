@@ -107,6 +107,29 @@ is wrong (bad JSON, missing file, missing French name…).
   (`https://…`). A manifest can never open an outside website.
 - A class **without** a manifest simply shows "No lessons for … yet".
 
+### Standard subjects: Anglophone Class 1–6
+
+Classes 1–6 all use these subject ids (= folder names), in this order. Each one
+already has a folder, a manifest entry and one sample lesson. Add new lessons
+to the same folders.
+
+| Folder (`id`) | English | French | Icon |
+|---|---|---|---|
+| `maths` | Mathematics | Mathématiques | 🔢 |
+| `french` | French | Français | 💬 |
+| `ict` | ICT | TIC (Informatique) | 💻 |
+| `history` | History | Histoire | 🏛️ |
+| `geography` | Geography | Géographie | 🌍 |
+| `english` | English | Anglais | 🔤 |
+| `civics` | Civics | Éducation civique | 🤝 |
+| `health-education` | Health Education | Éducation à la santé | 🩺 |
+| `environmental-education` | Environmental Education | Éducation environnementale | 🌱 |
+| `technology` | Technology & Engineering | Technologie et ingénierie | ⚙️ |
+
+The sample lessons are short (4 "Learn" cards + a 3-question quiz, EN/FR,
+read-aloud). They follow every rule in section 2. Replace each one with your
+full lesson when it is ready: keep the same file name, or update the manifest.
+
 ---
 
 ## 2. What a lesson page receives, and what it may not do

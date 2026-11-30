@@ -15,6 +15,123 @@
       ]
     },
     {
+      "id": "french",
+      "name": { "en": "French", "fr": "Français" },
+      "icon": "💬",
+      "lessons": [
+        {
+          "id": "les-couleurs",
+          "title": { "en": "Colours in French", "fr": "Les couleurs" },
+          "file": "les-couleurs.html",
+          "icon": "🎨"
+        }
+      ]
+    },
+    {
+      "id": "ict",
+      "name": { "en": "ICT", "fr": "TIC (Informatique)" },
+      "icon": "💻",
+      "lessons": [
+        {
+          "id": "using-the-mouse",
+          "title": { "en": "Using the mouse", "fr": "Utiliser la souris" },
+          "file": "using-the-mouse.html",
+          "icon": "🖱️"
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "name": { "en": "History", "fr": "Histoire" },
+      "icon": "🏛️",
+      "lessons": [
+        {
+          "id": "then-and-now",
+          "title": { "en": "Then and now", "fr": "Autrefois et aujourd'hui" },
+          "file": "then-and-now.html",
+          "icon": "⏳"
+        }
+      ]
+    },
+    {
+      "id": "geography",
+      "name": { "en": "Geography", "fr": "Géographie" },
+      "icon": "🌍",
+      "lessons": [
+        {
+          "id": "weather-and-seasons",
+          "title": { "en": "Weather and seasons", "fr": "Le temps et les saisons" },
+          "file": "weather-and-seasons.html",
+          "icon": "🌦️"
+        }
+      ]
+    },
+    {
+      "id": "english",
+      "name": { "en": "English", "fr": "Anglais" },
+      "icon": "🔤",
+      "lessons": [
+        {
+          "id": "naming-words",
+          "title": { "en": "Naming words (nouns)", "fr": "Les noms (nouns)" },
+          "file": "naming-words.html",
+          "icon": "📛"
+        }
+      ]
+    },
+    {
+      "id": "civics",
+      "name": { "en": "Civics", "fr": "Éducation civique" },
+      "icon": "🤝",
+      "lessons": [
+        {
+          "id": "rules-at-school",
+          "title": { "en": "Rules at school", "fr": "Le règlement de l'école" },
+          "file": "rules-at-school.html",
+          "icon": "📏"
+        }
+      ]
+    },
+    {
+      "id": "health-education",
+      "name": { "en": "Health Education", "fr": "Éducation à la santé" },
+      "icon": "🩺",
+      "lessons": [
+        {
+          "id": "healthy-food",
+          "title": { "en": "Healthy food", "fr": "Bien manger" },
+          "file": "healthy-food.html",
+          "icon": "🥗"
+        }
+      ]
+    },
+    {
+      "id": "environmental-education",
+      "name": { "en": "Environmental Education", "fr": "Éducation environnementale" },
+      "icon": "🌱",
+      "lessons": [
+        {
+          "id": "plants-around-us",
+          "title": { "en": "Plants around us", "fr": "Les plantes autour de nous" },
+          "file": "plants-around-us.html",
+          "icon": "🌿"
+        }
+      ]
+    },
+    {
+      "id": "technology",
+      "name": { "en": "Technology & Engineering", "fr": "Technologie et ingénierie" },
+      "icon": "⚙️",
+      "lessons": [
+        {
+          "id": "materials",
+          "title": { "en": "What things are made of", "fr": "De quoi sont faites les choses" },
+          "file": "materials.html",
+          "icon": "🪵"
+        }
+      ]
+    },
+    {
       "id": "test",
       "name": { "en": "Test (delete me)", "fr": "Test (à supprimer)" },
       "icon": "🧪",

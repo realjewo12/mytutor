@@ -1,0 +1,216 @@
+<!doctype html>
+<!--
+  The simple past tense / Le prétérit (simple past)  (Class 6 · English)
+  SAMPLE LESSON: follows the MYTUTOR lesson rules (docs/LESSONS.md).
+  Replace it with your full lesson when ready (keep the same file name, or
+  update manifest.json).
+  © MBOGLABS. All rights reserved.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="author" content="MBOGLABS">
+<meta name="copyright" content="© MBOGLABS. All rights reserved.">
+<meta name="description" content="The simple past tense / Le prétérit (simple past): sample lesson for Class 6.">
+<title>The simple past tense / Le prétérit (simple past)</title>
+<style>
+:root{--accent:#B83232;--text:#1E2A4A;--muted:#5E6B8A;--border:#DCE3F5;--bg:#F7F9FF;--card:#FFFFFF;--ok:#1B7A45;--okbg:#E8F8EF;--bad:#C93A3A;--badbg:#FFF0EE;--sun:#FFC93C}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,"Noto Sans",sans-serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji";background:var(--bg);color:var(--text);font-size:20px;line-height:1.4;min-height:100vh;display:flex;flex-direction:column;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:4px solid var(--text);outline-offset:2px;box-shadow:0 0 0 8px var(--sun)}
+header.top{background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;flex-wrap:wrap}
+header.top h1{margin:0;font-size:clamp(22px,4vw,30px);line-height:1.15;display:flex;align-items:center;gap:10px}
+header.top h1 .ic{font-size:1.3em}
+.lang{min-height:56px;padding:0 18px;border:3px solid #fff;border-radius:16px;background:#fff;color:var(--accent);font-weight:800}
+main{flex:1;width:100%;max-width:960px;margin:0 auto;padding:16px}
+.intro{font-size:22px;background:var(--card);border:2px solid var(--border);border-left:8px solid var(--accent);border-radius:16px;padding:14px 16px;margin:0 0 20px}
+h2{font-size:24px;margin:24px 0 12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.card .big{font-size:44px;line-height:1}
+.card p{margin:0;flex:1}
+.say{align-self:flex-start;min-height:48px;padding:0 14px;border:2px solid var(--accent);border-radius:12px;background:#fff;color:var(--accent);font-weight:700;font-size:16px}
+.quiz{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:16px}
+.qnum{color:var(--muted);font-size:16px;font-weight:700;margin:0 0 6px}
+.qtext{font-size:24px;font-weight:700;margin:0 0 14px}
+.opts{display:grid;gap:10px}
+.opt{min-height:64px;text-align:left;padding:10px 16px;border:3px solid var(--border);border-radius:16px;background:#fff;font-weight:600}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled{cursor:default}
+.fb{min-height:1.4em;font-weight:700;margin:12px 0}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.next{min-height:64px;padding:0 24px;border:none;border-radius:16px;background:var(--accent);color:#fff;font-weight:800}
+.stars{font-size:40px;letter-spacing:4px;margin:8px 0 16px}
+footer{font-size:14px;color:var(--muted);text-align:center;padding:16px}
+@media (prefers-reduced-motion:no-preference){.opt.ok{animation:pop .25s ease-out}@keyframes pop{50%{transform:scale(1.03)}}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1><span class="ic" aria-hidden="true">⏪</span><span id="title"></span></h1>
+  <button id="lang" class="lang" type="button"></button>
+</header>
+<main>
+  <p id="intro" class="intro"></p>
+  <section aria-labelledby="learn-h">
+    <h2 id="learn-h"></h2>
+    <div id="cards" class="cards"></div>
+  </section>
+  <section aria-labelledby="quiz-h">
+    <h2 id="quiz-h"></h2>
+    <div id="quiz" class="quiz" aria-live="polite"></div>
+  </section>
+</main>
+<footer>© <span id="year"></span> MBOGLABS. All rights reserved.</footer>
+<script>
+(function () {
+  'use strict';
+  // Lesson content (EN/FR). In each quiz question, the FIRST option is the right answer
+  // (options are shuffled on screen).
+  var D = {"title":{"en":"The simple past tense","fr":"Le prétérit (simple past)"},"intro":{"en":"We use the simple past to talk about finished actions.","fr":"On utilise le simple past pour parler d'actions terminées."},"learn":[{"i":"⏪","t":{"en":"Yesterday I played football. (The action is finished.)","fr":"Yesterday I played football. (L'action est terminée.)"}},{"i":"➕","t":{"en":"Regular verbs add -ed: walk → walked, cook → cooked.","fr":"Les verbes réguliers prennent -ed : walk → walked, cook → cooked."}},{"i":"🔀","t":{"en":"Irregular verbs change: go → went, eat → ate, see → saw.","fr":"Les verbes irréguliers changent : go → went, eat → ate, see → saw."}},{"i":"🚫","t":{"en":"Negative: I did not (didn't) go. Question: Did you go?","fr":"Négation : I did not (didn't) go. Question : Did you go?"}}],"quiz":[{"q":{"en":"Yesterday, we ___ to Kribi. (go)","fr":"Yesterday, we ___ to Kribi. (go)"},"o":["went","goed","go"]},{"q":{"en":"The simple past of \"cook\" is…","fr":"Le simple past de « cook » est…"},"o":["cooked","cooking","cook"]},{"q":{"en":"Choose the correct question:","fr":"Choisis la bonne question :"},"o":["Did you see the match?","Did you saw the match?","You did saw the match?"]}]};
+
+  // 1. Start language from the app: lesson.html?lang=fr (default English).
+  var lang = new URLSearchParams(location.search).get('lang') === 'fr' ? 'fr' : 'en';
+  var UI = {
+    en: { learn: '📖 Learn', practice: '✏️ Practice', listen: '🔊 Listen', next: 'Next ➜', right: 'Well done! ✔',
+          wrong: 'Not quite. The answer is: ', done: 'You finished! 🎉', score: 'Score: ', again: '🔄 Try again',
+          sw: 'FR · Français', swLabel: 'Passer en français', q: 'Question ' },
+    fr: { learn: '📖 J’apprends', practice: '✏️ Je m’exerce', listen: '🔊 Écouter', next: 'Suivant ➜', right: 'Bravo ! ✔',
+          wrong: 'Pas tout à fait. La réponse est : ', done: 'Tu as terminé ! 🎉', score: 'Score : ', again: '🔄 Recommencer',
+          sw: 'EN · English', swLabel: 'Switch to English', q: 'Question ' }
+  };
+  function tx(v) { return typeof v === 'string' ? v : v[lang]; }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  // 2. Read aloud (optional: works only if the device has a voice).
+  var canSpeak = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance === 'function';
+  function speak(text) {
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = lang === 'fr' ? 'fr-FR' : 'en-GB';
+      u.rate = 0.9;
+      window.speechSynthesis.speak(u);
+    } catch (e) { /* no voice: ignore */ }
+  }
+
+  // 3. Quiz state lives in variables (no storage in the sandbox).
+  var order, qi, score, picked;
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function startQuiz() {
+    order = D.quiz.map(function (q) { return shuffle(q.o.map(function (_, i) { return i; })); });
+    qi = 0; score = 0; picked = -1;
+  }
+
+  function renderStatic() {
+    var T = UI[lang];
+    document.documentElement.lang = lang;
+    document.title = tx(D.title);
+    document.getElementById('title').textContent = tx(D.title);
+    document.getElementById('intro').textContent = tx(D.intro);
+    document.getElementById('learn-h').textContent = T.learn;
+    document.getElementById('quiz-h').textContent = T.practice;
+    var sw = document.getElementById('lang');
+    sw.textContent = T.sw;
+    sw.setAttribute('aria-label', T.swLabel);
+    var cards = document.getElementById('cards');
+    cards.textContent = '';
+    D.learn.forEach(function (c) {
+      var card = el('div', 'card');
+      var big = el('div', 'big', c.i);
+      big.setAttribute('aria-hidden', 'true');
+      card.appendChild(big);
+      card.appendChild(el('p', '', tx(c.t)));
+      if (canSpeak) {
+        var b = el('button', 'say', T.listen);
+        b.type = 'button';
+        b.addEventListener('click', function () { speak(tx(c.t)); });
+        card.appendChild(b);
+      }
+      cards.appendChild(card);
+    });
+  }
+
+  function renderQuiz(focus) {
+    var T = UI[lang];
+    var box = document.getElementById('quiz');
+    box.textContent = '';
+    var n = D.quiz.length;
+    if (qi >= n) {
+      var h = el('p', 'qtext', T.done);
+      h.tabIndex = -1;
+      box.appendChild(h);
+      box.appendChild(el('p', '', T.score + score + ' / ' + n));
+      box.appendChild(el('div', 'stars', '⭐'.repeat(score) + '☆'.repeat(n - score)));
+      var again = el('button', 'next', T.again);
+      again.type = 'button';
+      again.addEventListener('click', function () { startQuiz(); renderQuiz(true); });
+      box.appendChild(again);
+      if (focus) h.focus();
+      return;
+    }
+    var q = D.quiz[qi];
+    box.appendChild(el('p', 'qnum', T.q + (qi + 1) + ' / ' + n + '   ' + '⭐'.repeat(score)));
+    var qt = el('p', 'qtext', tx(q.q));
+    qt.tabIndex = -1;
+    box.appendChild(qt);
+    var opts = el('div', 'opts');
+    order[qi].forEach(function (idx) {
+      var b = el('button', 'opt', tx(q.o[idx]));
+      b.type = 'button';
+      if (picked >= 0) {
+        b.disabled = true;
+        if (idx === 0) b.className += ' ok';
+        else if (idx === picked) b.className += ' bad';
+      }
+      b.addEventListener('click', function () {
+        if (picked >= 0) return;
+        picked = idx;
+        if (idx === 0) score += 1;
+        renderQuiz(false);
+        var nb = document.querySelector('#quiz .next');
+        if (nb) nb.focus();
+      });
+      opts.appendChild(b);
+    });
+    box.appendChild(opts);
+    if (picked >= 0) {
+      var good = picked === 0;
+      box.appendChild(el('p', 'fb ' + (good ? 'ok' : 'bad'), good ? T.right : T.wrong + tx(q.o[0])));
+      var next = el('button', 'next', T.next);
+      next.type = 'button';
+      next.addEventListener('click', function () { qi += 1; picked = -1; renderQuiz(true); });
+      box.appendChild(next);
+    }
+    if (focus) qt.focus();
+  }
+
+  // 4. The lesson's own EN/FR switch keeps the quiz progress.
+  document.getElementById('lang').addEventListener('click', function () {
+    lang = lang === 'fr' ? 'en' : 'fr';
+    if (canSpeak) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+    renderStatic();
+    renderQuiz(false);
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+  startQuiz();
+  renderStatic();
+  renderQuiz(false);
+})();
+</script>
+</body>
+</html>

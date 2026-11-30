@@ -1,0 +1,135 @@
+{
+  "version": 2,
+  "subjects": [
+    {
+      "id": "maths",
+      "name": { "en": "Mathematics", "fr": "Mathématiques" },
+      "icon": "🔢",
+      "lessons": [
+        {
+          "id": "perimeter-and-area",
+          "title": { "en": "Perimeter and area", "fr": "Le périmètre et l'aire" },
+          "file": "perimeter-and-area.html",
+          "icon": "📐"
+        }
+      ]
+    },
+    {
+      "id": "french",
+      "name": { "en": "French", "fr": "Français" },
+      "icon": "💬",
+      "lessons": [
+        {
+          "id": "le-present-des-verbes-en-er",
+          "title": { "en": "Present tense of -er verbs", "fr": "Le présent des verbes en -er" },
+          "file": "le-present-des-verbes-en-er.html",
+          "icon": "🗣️"
+        }
+      ]
+    },
+    {
+      "id": "ict",
+      "name": { "en": "ICT", "fr": "TIC (Informatique)" },
+      "icon": "💻",
+      "lessons": [
+        {
+          "id": "staying-safe-online",
+          "title": { "en": "Staying safe online", "fr": "Rester en sécurité sur Internet" },
+          "file": "staying-safe-online.html",
+          "icon": "🛡️"
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "name": { "en": "History", "fr": "Histoire" },
+      "icon": "🏛️",
+      "lessons": [
+        {
+          "id": "cameroon-under-colonial-rule",
+          "title": { "en": "Cameroon under colonial rule", "fr": "Le Cameroun sous la colonisation" },
+          "file": "cameroon-under-colonial-rule.html",
+          "icon": "📜"
+        }
+      ]
+    },
+    {
+      "id": "geography",
+      "name": { "en": "Geography", "fr": "Géographie" },
+      "icon": "🌍",
+      "lessons": [
+        {
+          "id": "mountains-and-rivers",
+          "title": { "en": "Mountains and rivers of Cameroon", "fr": "Le relief et les cours d'eau du Cameroun" },
+          "file": "mountains-and-rivers.html",
+          "icon": "⛰️"
+        }
+      ]
+    },
+    {
+      "id": "english",
+      "name": { "en": "English", "fr": "Anglais" },
+      "icon": "🔤",
+      "lessons": [
+        {
+          "id": "punctuation",
+          "title": { "en": "Punctuation marks", "fr": "La ponctuation en anglais" },
+          "file": "punctuation.html",
+          "icon": "❗"
+        }
+      ]
+    },
+    {
+      "id": "civics",
+      "name": { "en": "Civics", "fr": "Éducation civique" },
+      "icon": "🤝",
+      "lessons": [
+        {
+          "id": "democracy-and-voting",
+          "title": { "en": "Democracy and voting", "fr": "La démocratie et le vote" },
+          "file": "democracy-and-voting.html",
+          "icon": "🗳️"
+        }
+      ]
+    },
+    {
+      "id": "health-education",
+      "name": { "en": "Health Education", "fr": "Éducation à la santé" },
+      "icon": "🩺",
+      "lessons": [
+        {
+          "id": "basic-first-aid",
+          "title": { "en": "Basic first aid", "fr": "Les premiers secours" },
+          "file": "basic-first-aid.html",
+          "icon": "🩹"
+        }
+      ]
+    },
+    {
+      "id": "environmental-education",
+      "name": { "en": "Environmental Education", "fr": "Éducation environnementale" },
+      "icon": "🌱",
+      "lessons": [
+        {
+          "id": "protecting-forests",
+          "title": { "en": "Protecting our forests", "fr": "Protéger nos forêts" },
+          "file": "protecting-forests.html",
+          "icon": "🌳"
+        }
+      ]
+    },
+    {
+      "id": "technology",
+      "name": { "en": "Technology & Engineering", "fr": "Technologie et ingénierie" },
+      "icon": "⚙️",
+      "lessons": [
+        {
+          "id": "the-design-process",
+          "title": { "en": "The design process", "fr": "La démarche de conception" },
+          "file": "the-design-process.html",
+          "icon": "🛠️"
+        }
+      ]
+    }
+  ]
+}

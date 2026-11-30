@@ -1,0 +1,135 @@
+{
+  "version": 2,
+  "subjects": [
+    {
+      "id": "maths",
+      "name": { "en": "Mathematics", "fr": "Mathématiques" },
+      "icon": "🔢",
+      "lessons": [
+        {
+          "id": "percentages",
+          "title": { "en": "Percentages", "fr": "Les pourcentages" },
+          "file": "percentages.html",
+          "icon": "💯"
+        }
+      ]
+    },
+    {
+      "id": "french",
+      "name": { "en": "French", "fr": "Français" },
+      "icon": "💬",
+      "lessons": [
+        {
+          "id": "le-passe-compose",
+          "title": { "en": "The passé composé (with avoir)", "fr": "Le passé composé avec avoir" },
+          "file": "le-passe-compose.html",
+          "icon": "⏮️"
+        }
+      ]
+    },
+    {
+      "id": "ict",
+      "name": { "en": "ICT", "fr": "TIC (Informatique)" },
+      "icon": "💻",
+      "lessons": [
+        {
+          "id": "word-processing",
+          "title": { "en": "Word processing basics", "fr": "Le traitement de texte" },
+          "file": "word-processing.html",
+          "icon": "📝"
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "name": { "en": "History", "fr": "Histoire" },
+      "icon": "🏛️",
+      "lessons": [
+        {
+          "id": "ancient-egypt",
+          "title": { "en": "Ancient Egypt: an African civilisation", "fr": "L'Égypte ancienne : une civilisation africaine" },
+          "file": "ancient-egypt.html",
+          "icon": "🏺"
+        }
+      ]
+    },
+    {
+      "id": "geography",
+      "name": { "en": "Geography", "fr": "Géographie" },
+      "icon": "🌍",
+      "lessons": [
+        {
+          "id": "reading-a-map",
+          "title": { "en": "Reading a map", "fr": "Lire une carte" },
+          "file": "reading-a-map.html",
+          "icon": "🗺️"
+        }
+      ]
+    },
+    {
+      "id": "english",
+      "name": { "en": "English", "fr": "Anglais" },
+      "icon": "🔤",
+      "lessons": [
+        {
+          "id": "simple-past-tense",
+          "title": { "en": "The simple past tense", "fr": "Le prétérit (simple past)" },
+          "file": "simple-past-tense.html",
+          "icon": "⏪"
+        }
+      ]
+    },
+    {
+      "id": "civics",
+      "name": { "en": "Civics", "fr": "Éducation civique" },
+      "icon": "🤝",
+      "lessons": [
+        {
+          "id": "how-cameroon-is-governed",
+          "title": { "en": "How Cameroon is governed", "fr": "Les institutions de l'État" },
+          "file": "how-cameroon-is-governed.html",
+          "icon": "🏛️"
+        }
+      ]
+    },
+    {
+      "id": "health-education",
+      "name": { "en": "Health Education", "fr": "Éducation à la santé" },
+      "icon": "🩺",
+      "lessons": [
+        {
+          "id": "communicable-diseases",
+          "title": { "en": "Communicable diseases", "fr": "Les maladies transmissibles" },
+          "file": "communicable-diseases.html",
+          "icon": "🦠"
+        }
+      ]
+    },
+    {
+      "id": "environmental-education",
+      "name": { "en": "Environmental Education", "fr": "Éducation environnementale" },
+      "icon": "🌱",
+      "lessons": [
+        {
+          "id": "climate-change",
+          "title": { "en": "Climate change", "fr": "Le changement climatique" },
+          "file": "climate-change.html",
+          "icon": "🌡️"
+        }
+      ]
+    },
+    {
+      "id": "technology",
+      "name": { "en": "Technology & Engineering", "fr": "Technologie et ingénierie" },
+      "icon": "⚙️",
+      "lessons": [
+        {
+          "id": "renewable-energy",
+          "title": { "en": "Renewable energy", "fr": "Les énergies renouvelables" },
+          "file": "renewable-energy.html",
+          "icon": "☀️"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "version": 2,
+  "subjects": [
+    {
+      "id": "maths",
+      "name": { "en": "Mathematics", "fr": "Mathématiques" },
+      "icon": "🔢",
+      "lessons": [
+        {
+          "id": "multiplication",
+          "title": { "en": "Multiplication: repeated addition", "fr": "La multiplication : une addition répétée" },
+          "file": "multiplication.html",
+          "icon": "✖️"
+        }
+      ]
+    },
+    {
+      "id": "french",
+      "name": { "en": "French", "fr": "Français" },
+      "icon": "💬",
+      "lessons": [
+        {
+          "id": "les-jours-de-la-semaine",
+          "title": { "en": "Days of the week in French", "fr": "Les jours de la semaine" },
+          "file": "les-jours-de-la-semaine.html",
+          "icon": "📅"
+        }
+      ]
+    },
+    {
+      "id": "ict",
+      "name": { "en": "ICT", "fr": "TIC (Informatique)" },
+      "icon": "💻",
+      "lessons": [
+        {
+          "id": "the-keyboard",
+          "title": { "en": "The keyboard", "fr": "Le clavier" },
+          "file": "the-keyboard.html",
+          "icon": "⌨️"
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "name": { "en": "History", "fr": "Histoire" },
+      "icon": "🏛️",
+      "lessons": [
+        {
+          "id": "timelines",
+          "title": { "en": "Measuring time: timelines", "fr": "Mesurer le temps : la frise chronologique" },
+          "file": "timelines.html",
+          "icon": "📜"
+        }
+      ]
+    },
+    {
+      "id": "geography",
+      "name": { "en": "Geography", "fr": "Géographie" },
+      "icon": "🌍",
+      "lessons": [
+        {
+          "id": "cardinal-points",
+          "title": { "en": "The four cardinal points", "fr": "Les quatre points cardinaux" },
+          "file": "cardinal-points.html",
+          "icon": "🧭"
+        }
+      ]
+    },
+    {
+      "id": "english",
+      "name": { "en": "English", "fr": "Anglais" },
+      "icon": "🔤",
+      "lessons": [
+        {
+          "id": "action-words",
+          "title": { "en": "Action words (verbs)", "fr": "Les verbes (action words)" },
+          "file": "action-words.html",
+          "icon": "🏃"
+        }
+      ]
+    },
+    {
+      "id": "civics",
+      "name": { "en": "Civics", "fr": "Éducation civique" },
+      "icon": "🤝",
+      "lessons": [
+        {
+          "id": "national-symbols",
+          "title": { "en": "National symbols of Cameroon", "fr": "Les symboles nationaux du Cameroun" },
+          "file": "national-symbols.html",
+          "icon": "🇨🇲"
+        }
+      ]
+    },
+    {
+      "id": "health-education",
+      "name": { "en": "Health Education", "fr": "Éducation à la santé" },
+      "icon": "🩺",
+      "lessons": [
+        {
+          "id": "caring-for-teeth",
+          "title": { "en": "Caring for my teeth", "fr": "Prendre soin de mes dents" },
+          "file": "caring-for-teeth.html",
+          "icon": "🦷"
+        }
+      ]
+    },
+    {
+      "id": "environmental-education",
+      "name": { "en": "Environmental Education", "fr": "Éducation environnementale" },
+      "icon": "🌱",
+      "lessons": [
+        {
+          "id": "saving-water",
+          "title": { "en": "Water: a precious resource", "fr": "L'eau, une ressource précieuse" },
+          "file": "saving-water.html",
+          "icon": "💧"
+        }
+      ]
+    },
+    {
+      "id": "technology",
+      "name": { "en": "Technology & Engineering", "fr": "Technologie et ingénierie" },
+      "icon": "⚙️",
+      "lessons": [
+        {
+          "id": "simple-machines",
+          "title": { "en": "Simple machines", "fr": "Les machines simples" },
+          "file": "simple-machines.html",
+          "icon": "⚙️"
+        }
+      ]
+    }
+  ]
+}
