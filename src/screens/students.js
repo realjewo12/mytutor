@@ -9,12 +9,13 @@ import { getCurrentAccount, hasOnlineSession, logOut } from '../services/auth.js
 import { listStudents, setCurrentStudent, pendingCount } from '../services/students.js';
 import { loadClasses, findClass, label } from '../services/classes.js';
 import { landingScreen } from '../services/landing.js';
+import { isOnline } from '../services/network.js';
 
 export async function studentsScreen(container) {
   const account = await getCurrentAccount();
   const list = await listStudents(account.id);
   const config = await loadClasses().catch(() => null);
-  const online = navigator.onLine && (await hasOnlineSession());
+  const online = isOnline() && (await hasOnlineSession());
   const waiting = await pendingCount(account.id);
 
   const className = (student) => {

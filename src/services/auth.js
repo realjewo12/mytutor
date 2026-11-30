@@ -25,6 +25,7 @@ import * as vault from './offlineVault.js';
 import * as accounts from './accounts.js';
 import { clearLocalData as clearStudents } from './students.js';
 import { getLang } from '../i18n.js';
+import { isOnline } from './network.js';
 
 // After an OFFLINE login we keep the password in memory only (never saved), so we
 // can open the online session quietly when the internet comes back.
@@ -43,7 +44,7 @@ export async function signUp({ email, phone, password, passwordConfirm }) {
   if (hasEdgeSpaces(password)) return fail('passwordSpaces');
   if ((password ?? '').length < PASSWORD_MIN) return fail('passwordShort');
   if (password !== passwordConfirm) return fail('passwordMismatch');
-  if (!navigator.onLine) return fail('offline');
+  if (!isOnline()) return fail('offline');
 
   // 2. Is the phone number free? (database function from 003_phone_check.sql)
   //    Checking first gives a clear message instead of a vague server error.
@@ -93,7 +94,7 @@ export async function logIn({ identifier, password }) {
   }
 
   // Rule 1: online first.
-  if (navigator.onLine && isConfigured) {
+  if (isOnline() && isConfigured) {
     const online = key.email
       ? await onlineLogInWithEmail(key.email, password)
       : await onlineLogInWithPhone(key.phone, password);
@@ -131,7 +132,7 @@ async function onlineLogInWithPhone(phone, password) {
       return fail('generic');
     }
     // FunctionsFetchError / FunctionsRelayError: the request did not get through.
-    return fail(navigator.onLine ? 'serverUnreachable' : 'offline');
+    return fail(isOnline() ? 'serverUnreachable' : 'offline');
   }
 
   // Store the session the server gave us, exactly like an email login.
@@ -147,7 +148,7 @@ async function offlineLogIn(key, password) {
   const account = await accounts.findAccount(key);
   // Never logged in online on this phone (or crypto not available): impossible offline.
   if (!account || !account.verifier) {
-    return fail(navigator.onLine ? 'serverUnreachable' : 'offlineUnknownAccount');
+    return fail(isOnline() ? 'serverUnreachable' : 'offlineUnknownAccount');
   }
   if (accounts.isLocked(account)) return fail('offlineLocked');
 
@@ -176,7 +177,7 @@ async function offlineLogIn(key, password) {
  * Returns 'signedOut' if the password no longer works (changed elsewhere).
  */
 export async function reconnectIfNeeded() {
-  if (!pendingReconnect || !navigator.onLine || !isConfigured) return 'nothing';
+  if (!pendingReconnect || !isOnline() || !isConfigured) return 'nothing';
   const current = await accounts.getCurrentAccount();
   if (!current || current.id !== pendingReconnect.accountId) {
     pendingReconnect = null;
@@ -194,7 +195,7 @@ export async function reconnectIfNeeded() {
     await logOut();
     return 'signedOut';
   }
-  return 'nothing'; // still no connection: try again at the next 'online' event
+  return 'nothing'; // still no connection: try again when the network comes back
 }
 
 // ---------- log out / remove ----------
@@ -274,7 +275,7 @@ function mapAuthError(error) {
     /failed to fetch|networkerror|load failed/.test(msg);
   if (networkFailure) {
     // Only say "no internet" when the phone really is offline.
-    return navigator.onLine ? 'serverUnreachable' : 'offline';
+    return isOnline() ? 'serverUnreachable' : 'offline';
   }
   if ([502, 503, 504].includes(error.status)) return 'serverUnreachable';
   if (error.status === 429) return 'rateLimited';

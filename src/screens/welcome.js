@@ -18,7 +18,11 @@ export async function welcomeScreen(container) {
     // (container.append would print the word "null", so we spread an empty list instead.)
     ...(isConfigured ? [] : [el('p', { class: 'form-error', role: 'alert' }, t('err.config'))]),
     el('header', { class: 'screen-header' },
-      el('h1', { class: 'brand' }, t('app.name')),
+      el('h1', { class: 'brand' },
+        // alt="" : the name next to it already says MYTUTOR (no double reading for screen readers)
+        el('img', { class: 'brand-logo', src: 'icons/icon-192.png', alt: '', width: 48, height: 48 }),
+        t('app.name'),
+      ),
       languageToggle(),
     ),
     el('p', { class: 'lead' }, t('welcome.tagline')),

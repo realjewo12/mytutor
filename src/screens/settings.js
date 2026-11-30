@@ -8,13 +8,14 @@ import { getCurrentAccount, hasOnlineSession, logOut, removeAccountFromDevice } 
 import { getCurrentStudent, removeStudent, pendingCount } from '../services/students.js';
 import { loadClasses, findClass, label } from '../services/classes.js';
 import { syncNow } from '../services/sync.js';
+import { isOnline } from '../services/network.js';
 
 export async function settingsScreen(container) {
   const account = await getCurrentAccount();
   const student = await getCurrentStudent(account.id);
   const found = findClass(await loadClasses(), student.classId);
   const className = found ? label(found.cls.name, getLang()) : t('students.noClass');
-  const online = navigator.onLine && (await hasOnlineSession());
+  const online = isOnline() && (await hasOnlineSession());
   const waiting = await pendingCount(account.id);
 
   const confirmThen = async (message, action) => {

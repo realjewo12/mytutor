@@ -12,6 +12,7 @@
 import { supabase, isConfigured } from './supabase.js';
 import { getCurrentAccount, hasOnlineSession } from './auth.js';
 import * as students from './students.js';
+import { isOnline } from './network.js';
 
 let running = null;
 let timer = null;
@@ -35,7 +36,7 @@ export function syncWithTimeout(maxMs = 4000) {
 
 async function doSync() {
   const account = await getCurrentAccount();
-  if (!account || !isConfigured || !navigator.onLine) return 'skipped';
+  if (!account || !isConfigured || !isOnline()) return 'skipped';
   if (!(await hasOnlineSession())) return 'skipped'; // e.g. offline login, not reconnected yet
 
   try {

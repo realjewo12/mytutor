@@ -5,6 +5,7 @@
 
 export function registerOfflineCache() {
   const isDev = import.meta.env.DEV;
+  // Capacitor adds window.Capacitor inside the Android/iPhone app.
   const isNativeApp = Boolean(window.Capacitor?.isNativePlatform?.());
   if (isDev || isNativeApp || !('serviceWorker' in navigator)) return;
 

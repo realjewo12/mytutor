@@ -1,0 +1,10 @@
+{
+  "appId": "com.mboglabs.mytutor",
+  "appName": "MYTUTOR",
+  "webDir": "dist",
+  "android": {
+    "adjustMarginsForEdgeToEdge": "auto",
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": true
+  }
+}
