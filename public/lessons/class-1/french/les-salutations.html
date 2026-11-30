@@ -75,7 +75,8 @@ footer{font-size:14px;color:var(--muted);text-align:center;padding:16px}
   var D = {"title":{"en":"Greetings in French","fr":"Les salutations"},"intro":{"en":"Let's learn to greet people in French.","fr":"Apprenons à saluer les gens en français."},"learn":[{"i":"🌞","t":{"en":"Bonjour ! = Hello / Good morning.","fr":"Bonjour ! On le dit le matin et pendant la journée."}},{"i":"🌙","t":{"en":"Bonsoir ! = Good evening.","fr":"Bonsoir ! On le dit le soir."}},{"i":"🙂","t":{"en":"Comment ça va ? = How are you? Ça va bien, merci ! = I am fine, thank you!","fr":"Comment ça va ? Ça va bien, merci !"}},{"i":"👋","t":{"en":"Au revoir ! = Goodbye.","fr":"Au revoir ! On le dit quand on part."}}],"quiz":[{"q":{"en":"How do you say \"Goodbye\" in French?","fr":"Que dit-on quand on part ?"},"o":["Au revoir","Bonjour","Merci"]},{"q":{"en":"In the morning, you say…","fr":"Le matin, on dit…"},"o":["Bonjour","Bonsoir","Bonne nuit"]},{"q":{"en":"\"Merci\" means…","fr":"On dit « merci » pour…"},"o":[{"en":"Thank you","fr":"remercier quelqu'un"},{"en":"Hello","fr":"dire bonjour"},{"en":"Sorry","fr":"s'excuser"}]}]};
 
   // 1. Start language from the app: lesson.html?lang=fr (default English).
-  var lang = new URLSearchParams(location.search).get('lang') === 'fr' ? 'fr' : 'en';
+  var appLang = (window.MYTUTOR && window.MYTUTOR.lang) || new URLSearchParams(location.search).get('lang');
+  var lang = appLang === 'fr' ? 'fr' : 'en';
   var UI = {
     en: { learn: '📖 Learn', practice: '✏️ Practice', listen: '🔊 Listen', next: 'Next ➜', right: 'Well done! ✔',
           wrong: 'Not quite. The answer is: ', done: 'You finished! 🎉', score: 'Score: ', again: '🔄 Try again',

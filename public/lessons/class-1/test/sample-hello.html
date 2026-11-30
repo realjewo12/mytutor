@@ -33,8 +33,9 @@
   <footer>© <span id="year"></span> MBOGLABS. All rights reserved.</footer>
 
   <script>
-    // 1. Language from the app: lesson.html?lang=fr
-    var lang = new URLSearchParams(location.search).get('lang') === 'fr' ? 'fr' : 'en';
+    // 1. Start language from the app: window.MYTUTOR.lang (web app) or ?lang=fr (Android app)
+    var appLang = (window.MYTUTOR && window.MYTUTOR.lang) || new URLSearchParams(location.search).get('lang');
+    var lang = appLang === 'fr' ? 'fr' : 'en';
     document.documentElement.lang = lang;
     var T = {
       en: { title: 'Hello! 👋', text: 'This page is a sample lesson.', star: '⭐ Tap me', stars: 'Stars: ',

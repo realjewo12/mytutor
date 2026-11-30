@@ -40,6 +40,17 @@ load, open the port in the firewall (Ubuntu: `sudo ufw allow 5173`).
 
 Stop the server with `Ctrl + C`. **After editing `.env`, restart it.**
 
+## 2b. Build the offline web app
+
+```bash
+npm run build      # makes the final app in dist/ (+ the offline file list)
+npm run preview    # serves dist/ at http://localhost:4173
+```
+
+The offline cache only works in this **built** version (never in `npm run dev`,
+so your edits always show while developing). To put the web app online later,
+upload `dist/` to any static host with **HTTPS** (required for offline mode).
+
 ## 3. Set up Supabase (once)
 
 ### 3.1 Create the project
@@ -131,6 +142,10 @@ src/services/storage.js        everything saved on the device
 src/screens/                   welcome, signup, login, students, addStudent,
                                chooseClass, classHome, subject, lesson, settings
 src/styles.css                 neutral shell styles
+src/pwa.js                     turns on the offline cache (built web app only)
+public/sw.js                   the offline cache (service worker)
+public/manifest.webmanifest    name + icons for "Install app"
+scripts/precache.mjs           lists the files to keep offline (runs during npm run build)
 ```
 
 ## 6. Build progress
@@ -140,7 +155,8 @@ src/styles.css                 neutral shell styles
 - [x] **Step 3: offline login + several accounts per device**
 - [x] **Step 4: students ("Who is learning?") + class selection + sync**
 - [x] **Step 5: class home + lesson plug-in (sandboxed), settings menu, `docs/LESSONS.md`**
-- [ ] Step 6: offline web app (PWA) + Android APK
+- [x] **Step 6a: offline web app (PWA): installable, works in airplane mode**
+- [ ] Step 6b: Android APK (Capacitor)
 
 ## 7. How to test
 
@@ -232,3 +248,17 @@ To simulate airplane mode: DevTools (F12) → **Network** tab → throttling men
 6. Switch to **Français** in the menu, reopen the lesson: it starts in French.
 7. Break `public/lessons/class-1/manifest.json` (remove a comma): the class home
    shows a clear error; `npm run check:lessons` too. Undo afterwards.
+
+### Step 6a: offline web app
+
+1. `npm run build` → the last lines say `✔ offline cache list: version …, N files`.
+2. `npm run preview` → open **http://localhost:4173**, log in, choose a student,
+   open the sample lesson once.
+3. DevTools (F12) → **Application → Service workers**: `sw.js` is "activated and running".
+4. **Network → Offline**, then **reload the page**: the app still opens. Log in
+   offline → you land on your class. The sample lesson opens; it starts in the
+   app language; its security check still says "blocked ✔".
+5. Still offline, a lesson never opened before → "not saved on this phone yet".
+6. **Install it:** in Chrome's address bar (or menu ⋮ → "Install MYTUTOR" /
+   "Add to Home screen" on a phone), the app opens in its own window with the M icon.
+7. After changing code: `npm run build` again → reload twice → the new version is used.

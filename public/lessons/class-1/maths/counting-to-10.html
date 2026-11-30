@@ -75,7 +75,8 @@ footer{font-size:14px;color:var(--muted);text-align:center;padding:16px}
   var D = {"title":{"en":"Counting to 10","fr":"Compter jusqu'à 10"},"intro":{"en":"Let's count things around us, from 1 to 10.","fr":"Comptons les choses autour de nous, de 1 à 10."},"learn":[{"i":"1️⃣","t":{"en":"One 🍊: one orange.","fr":"Un 🍊 : une orange."}},{"i":"3️⃣","t":{"en":"Three ⚽⚽⚽: three balls.","fr":"Trois ⚽⚽⚽ : trois ballons."}},{"i":"5️⃣","t":{"en":"Five ✋: the fingers on one hand.","fr":"Cinq ✋ : les doigts d'une main."}},{"i":"🔟","t":{"en":"Ten 🙌: the fingers on two hands.","fr":"Dix 🙌 : les doigts des deux mains."}}],"quiz":[{"q":{"en":"How many? 🍌🍌🍌","fr":"Combien ? 🍌🍌🍌"},"o":["3","2","4"]},{"q":{"en":"How many? ⭐⭐⭐⭐⭐⭐","fr":"Combien ? ⭐⭐⭐⭐⭐⭐"},"o":["6","5","7"]},{"q":{"en":"What number comes after 9?","fr":"Quel nombre vient après 9 ?"},"o":["10","8","7"]}]};
 
   // 1. Start language from the app: lesson.html?lang=fr (default English).
-  var lang = new URLSearchParams(location.search).get('lang') === 'fr' ? 'fr' : 'en';
+  var appLang = (window.MYTUTOR && window.MYTUTOR.lang) || new URLSearchParams(location.search).get('lang');
+  var lang = appLang === 'fr' ? 'fr' : 'en';
   var UI = {
     en: { learn: '📖 Learn', practice: '✏️ Practice', listen: '🔊 Listen', next: 'Next ➜', right: 'Well done! ✔',
           wrong: 'Not quite. The answer is: ', done: 'You finished! 🎉', score: 'Score: ', again: '🔄 Try again',

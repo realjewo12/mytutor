@@ -75,7 +75,8 @@ footer{font-size:14px;color:var(--muted);text-align:center;padding:16px}
   var D = {"title":{"en":"The alphabet","fr":"L'alphabet"},"intro":{"en":"The English alphabet has 26 letters. Let's say them!","fr":"L'alphabet anglais a 26 lettres. Disons-les !"},"learn":[{"i":"🔤","t":{"en":"A B C D E F G H I J K L M N O P Q R S T U V W X Y Z: 26 letters.","fr":"A B C D E F G H I J K L M N O P Q R S T U V W X Y Z : 26 lettres."}},{"i":"🍎","t":{"en":"A is for apple. B is for ball. C is for cat.","fr":"A comme « apple » (pomme). B comme « ball » (ballon). C comme « cat » (chat)."}},{"i":"🔠","t":{"en":"Capital letters: A B C. Small letters: a b c.","fr":"Les majuscules : A B C. Les minuscules : a b c."}},{"i":"🗣️","t":{"en":"The vowels are a, e, i, o, u. The other letters are consonants.","fr":"Les voyelles sont a, e, i, o, u. Les autres lettres sont des consonnes."}}],"quiz":[{"q":{"en":"Which letter comes after B?","fr":"Quelle lettre vient après B ?"},"o":["C","D","A"]},{"q":{"en":"How many letters are in the English alphabet?","fr":"Combien de lettres a l'alphabet anglais ?"},"o":["26","10","20"]},{"q":{"en":"Which one is a vowel?","fr":"Laquelle est une voyelle ?"},"o":["e","b","t"]}]};
 
   // 1. Start language from the app: lesson.html?lang=fr (default English).
-  var lang = new URLSearchParams(location.search).get('lang') === 'fr' ? 'fr' : 'en';
+  var appLang = (window.MYTUTOR && window.MYTUTOR.lang) || new URLSearchParams(location.search).get('lang');
+  var lang = appLang === 'fr' ? 'fr' : 'en';
   var UI = {
     en: { learn: '📖 Learn', practice: '✏️ Practice', listen: '🔊 Listen', next: 'Next ➜', right: 'Well done! ✔',
           wrong: 'Not quite. The answer is: ', done: 'You finished! 🎉', score: 'Score: ', again: '🔄 Try again',

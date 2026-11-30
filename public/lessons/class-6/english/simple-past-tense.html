@@ -75,7 +75,8 @@ footer{font-size:14px;color:var(--muted);text-align:center;padding:16px}
   var D = {"title":{"en":"The simple past tense","fr":"Le prétérit (simple past)"},"intro":{"en":"We use the simple past to talk about finished actions.","fr":"On utilise le simple past pour parler d'actions terminées."},"learn":[{"i":"⏪","t":{"en":"Yesterday I played football. (The action is finished.)","fr":"Yesterday I played football. (L'action est terminée.)"}},{"i":"➕","t":{"en":"Regular verbs add -ed: walk → walked, cook → cooked.","fr":"Les verbes réguliers prennent -ed : walk → walked, cook → cooked."}},{"i":"🔀","t":{"en":"Irregular verbs change: go → went, eat → ate, see → saw.","fr":"Les verbes irréguliers changent : go → went, eat → ate, see → saw."}},{"i":"🚫","t":{"en":"Negative: I did not (didn't) go. Question: Did you go?","fr":"Négation : I did not (didn't) go. Question : Did you go?"}}],"quiz":[{"q":{"en":"Yesterday, we ___ to Kribi. (go)","fr":"Yesterday, we ___ to Kribi. (go)"},"o":["went","goed","go"]},{"q":{"en":"The simple past of \"cook\" is…","fr":"Le simple past de « cook » est…"},"o":["cooked","cooking","cook"]},{"q":{"en":"Choose the correct question:","fr":"Choisis la bonne question :"},"o":["Did you see the match?","Did you saw the match?","You did saw the match?"]}]};
 
   // 1. Start language from the app: lesson.html?lang=fr (default English).
-  var lang = new URLSearchParams(location.search).get('lang') === 'fr' ? 'fr' : 'en';
+  var appLang = (window.MYTUTOR && window.MYTUTOR.lang) || new URLSearchParams(location.search).get('lang');
+  var lang = appLang === 'fr' ? 'fr' : 'en';
   var UI = {
     en: { learn: '📖 Learn', practice: '✏️ Practice', listen: '🔊 Listen', next: 'Next ➜', right: 'Well done! ✔',
           wrong: 'Not quite. The answer is: ', done: 'You finished! 🎉', score: 'Score: ', again: '🔄 Try again',

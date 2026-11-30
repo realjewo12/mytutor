@@ -75,7 +75,8 @@ footer{font-size:14px;color:var(--muted);text-align:center;padding:16px}
   var D = {"title":{"en":"Multiplication: repeated addition","fr":"La multiplication : une addition répétée"},"intro":{"en":"Multiplying is a quick way to add equal groups.","fr":"Multiplier, c'est additionner rapidement des groupes égaux."},"learn":[{"i":"➕","t":{"en":"3 + 3 + 3 + 3 is four groups of 3.","fr":"3 + 3 + 3 + 3, c'est quatre groupes de 3."}},{"i":"✖️","t":{"en":"Four groups of 3 is written 4 × 3 = 12.","fr":"Quatre groupes de 3 s'écrit 4 × 3 = 12."}},{"i":"🔄","t":{"en":"The order does not change the answer: 4 × 3 = 3 × 4 = 12.","fr":"L'ordre ne change pas le résultat : 4 × 3 = 3 × 4 = 12."}},{"i":"🥚","t":{"en":"A tray has 5 rows of 6 eggs: 5 × 6 = 30 eggs.","fr":"Un plateau a 5 rangées de 6 œufs : 5 × 6 = 30 œufs."}}],"quiz":[{"q":{"en":"2 + 2 + 2 + 2 + 2 = ? × 2","fr":"2 + 2 + 2 + 2 + 2 = ? × 2"},"o":["5","2","10"]},{"q":{"en":"6 × 3 = ?","fr":"6 × 3 = ?"},"o":["18","9","16"]},{"q":{"en":"3 bags with 4 oranges in each. How many oranges?","fr":"3 sacs avec 4 oranges dans chacun. Combien d'oranges ?"},"o":["12","7","34"]}]};
 
   // 1. Start language from the app: lesson.html?lang=fr (default English).
-  var lang = new URLSearchParams(location.search).get('lang') === 'fr' ? 'fr' : 'en';
+  var appLang = (window.MYTUTOR && window.MYTUTOR.lang) || new URLSearchParams(location.search).get('lang');
+  var lang = appLang === 'fr' ? 'fr' : 'en';
   var UI = {
     en: { learn: '📖 Learn', practice: '✏️ Practice', listen: '🔊 Listen', next: 'Next ➜', right: 'Well done! ✔',
           wrong: 'Not quite. The answer is: ', done: 'You finished! 🎉', score: 'Score: ', again: '🔄 Try again',

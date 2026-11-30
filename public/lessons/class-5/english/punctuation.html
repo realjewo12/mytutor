@@ -75,7 +75,8 @@ footer{font-size:14px;color:var(--muted);text-align:center;padding:16px}
   var D = {"title":{"en":"Punctuation marks","fr":"La ponctuation en anglais"},"intro":{"en":"Punctuation helps the reader understand a sentence.","fr":"La ponctuation aide le lecteur à comprendre la phrase."},"learn":[{"i":"⏺️","t":{"en":"A full stop (.) ends a sentence: I like mangoes.","fr":"Le point (.) termine une phrase : I like mangoes."}},{"i":"❓","t":{"en":"A question mark (?) ends a question: Where is the market?","fr":"Le point d'interrogation (?) termine une question : Where is the market?"}},{"i":"❗","t":{"en":"An exclamation mark (!) shows strong feeling: What a goal!","fr":"Le point d'exclamation (!) montre une émotion forte : What a goal!"}},{"i":"✏️","t":{"en":"A comma (,) separates items in a list: rice, beans, fish and plantain.","fr":"La virgule (,) sépare les éléments d'une liste : rice, beans, fish and plantain."}}],"quiz":[{"q":{"en":"\"What is your name_\" Which mark is missing?","fr":"« What is your name_ » Quel signe manque ?"},"o":["?",".",","]},{"q":{"en":"\"Where do you live_\" Which mark is missing?","fr":"« Where do you live_ » Quel signe manque ?"},"o":["?",".",","]},{"q":{"en":"Which sentence is correct?","fr":"Quelle phrase est correcte ?"},"o":["I bought rice, beans and fish.","I bought rice beans, and fish.","I bought, rice beans and fish."]}]};
 
   // 1. Start language from the app: lesson.html?lang=fr (default English).
-  var lang = new URLSearchParams(location.search).get('lang') === 'fr' ? 'fr' : 'en';
+  var appLang = (window.MYTUTOR && window.MYTUTOR.lang) || new URLSearchParams(location.search).get('lang');
+  var lang = appLang === 'fr' ? 'fr' : 'en';
   var UI = {
     en: { learn: '📖 Learn', practice: '✏️ Practice', listen: '🔊 Listen', next: 'Next ➜', right: 'Well done! ✔',
           wrong: 'Not quite. The answer is: ', done: 'You finished! 🎉', score: 'Score: ', again: '🔄 Try again',

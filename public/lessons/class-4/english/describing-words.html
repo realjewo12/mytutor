@@ -75,7 +75,8 @@ footer{font-size:14px;color:var(--muted);text-align:center;padding:16px}
   var D = {"title":{"en":"Describing words (adjectives)","fr":"Les adjectifs (describing words)"},"intro":{"en":"Adjectives tell us more about nouns.","fr":"Les adjectifs nous en disent plus sur les noms."},"learn":[{"i":"🏷️","t":{"en":"An adjective describes a noun: a big house, a red ball.","fr":"Un adjectif décrit un nom : a big house (une grande maison), a red ball (un ballon rouge)."}},{"i":"📏","t":{"en":"Size: big, small, tall, short.","fr":"La taille : big (grand), small (petit), tall (de grande taille), short (court)."}},{"i":"🙂","t":{"en":"Feelings: happy, sad, tired.","fr":"Les sentiments : happy (content), sad (triste), tired (fatigué)."}},{"i":"🔁","t":{"en":"In English, the adjective usually comes before the noun: a tall tree.","fr":"En anglais, l'adjectif se place souvent avant le nom : a tall tree."}}],"quiz":[{"q":{"en":"Which word is an adjective?","fr":"Quel mot est un adjectif ?"},"o":["happy","run","school"]},{"q":{"en":"\"The yellow taxi stops.\" The adjective is…","fr":"« The yellow taxi stops. » L'adjectif est…"},"o":["yellow","taxi","stops"]},{"q":{"en":"Choose the correct order:","fr":"Choisis le bon ordre :"},"o":["a tall tree","a tree tall","tall a tree"]}]};
 
   // 1. Start language from the app: lesson.html?lang=fr (default English).
-  var lang = new URLSearchParams(location.search).get('lang') === 'fr' ? 'fr' : 'en';
+  var appLang = (window.MYTUTOR && window.MYTUTOR.lang) || new URLSearchParams(location.search).get('lang');
+  var lang = appLang === 'fr' ? 'fr' : 'en';
   var UI = {
     en: { learn: '📖 Learn', practice: '✏️ Practice', listen: '🔊 Listen', next: 'Next ➜', right: 'Well done! ✔',
           wrong: 'Not quite. The answer is: ', done: 'You finished! 🎉', score: 'Score: ', again: '🔄 Try again',

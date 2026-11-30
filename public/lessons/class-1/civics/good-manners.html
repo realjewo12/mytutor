@@ -75,7 +75,8 @@ footer{font-size:14px;color:var(--muted);text-align:center;padding:16px}
   var D = {"title":{"en":"Good manners","fr":"Les bonnes manières"},"intro":{"en":"Kind words make everyone happy.","fr":"Les mots gentils rendent tout le monde heureux."},"learn":[{"i":"🙏","t":{"en":"Say \"please\" when you ask for something.","fr":"Dis « s'il te plaît » quand tu demandes quelque chose."}},{"i":"😊","t":{"en":"Say \"thank you\" when someone helps you.","fr":"Dis « merci » quand quelqu'un t'aide."}},{"i":"😔","t":{"en":"Say \"sorry\" when you make a mistake.","fr":"Dis « pardon » quand tu fais une erreur."}},{"i":"👋","t":{"en":"Greet your elders, your teacher and your friends.","fr":"Salue les aînés, ta maîtresse et tes camarades."}}],"quiz":[{"q":{"en":"A friend gives you a pencil. You say…","fr":"Un ami te donne un crayon. Tu dis…"},"o":[{"en":"Thank you","fr":"Merci"},{"en":"Go away","fr":"Va-t'en"},{"en":"Nothing","fr":"Rien"}]},{"q":{"en":"You step on someone's foot. You say…","fr":"Tu marches sur le pied de quelqu'un. Tu dis…"},"o":[{"en":"Sorry","fr":"Pardon"},{"en":"Thank you","fr":"Merci"},{"en":"Good night","fr":"Bonne nuit"}]},{"q":{"en":"You meet your teacher in the morning. You…","fr":"Tu vois ta maîtresse le matin. Tu…"},"o":[{"en":"greet her","fr":"la salues"},{"en":"hide","fr":"te caches"},{"en":"shout","fr":"cries"}]}]};
 
   // 1. Start language from the app: lesson.html?lang=fr (default English).
-  var lang = new URLSearchParams(location.search).get('lang') === 'fr' ? 'fr' : 'en';
+  var appLang = (window.MYTUTOR && window.MYTUTOR.lang) || new URLSearchParams(location.search).get('lang');
+  var lang = appLang === 'fr' ? 'fr' : 'en';
   var UI = {
     en: { learn: '📖 Learn', practice: '✏️ Practice', listen: '🔊 Listen', next: 'Next ➜', right: 'Well done! ✔',
           wrong: 'Not quite. The answer is: ', done: 'You finished! 🎉', score: 'Score: ', again: '🔄 Try again',

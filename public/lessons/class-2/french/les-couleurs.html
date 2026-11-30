@@ -75,7 +75,8 @@ footer{font-size:14px;color:var(--muted);text-align:center;padding:16px}
   var D = {"title":{"en":"Colours in French","fr":"Les couleurs"},"intro":{"en":"Let's name the colours in French.","fr":"Apprenons le nom des couleurs."},"learn":[{"i":"🔴","t":{"en":"rouge = red","fr":"rouge : comme une tomate mûre"}},{"i":"🟢","t":{"en":"vert = green","fr":"vert : comme une feuille"}},{"i":"🔵","t":{"en":"bleu = blue","fr":"bleu : comme le ciel"}},{"i":"🟡","t":{"en":"jaune = yellow","fr":"jaune : comme une banane mûre"}},{"i":"🇨🇲","t":{"en":"The flag of Cameroon is vert, rouge, jaune.","fr":"Le drapeau du Cameroun est vert, rouge, jaune."}}],"quiz":[{"q":{"en":"\"Vert\" means…","fr":"Une feuille est…"},"o":[{"en":"green","fr":"verte"},{"en":"red","fr":"rouge"},{"en":"blue","fr":"bleue"}]},{"q":{"en":"How do you say \"yellow\" in French?","fr":"Une banane mûre est…"},"o":[{"en":"jaune","fr":"jaune"},{"en":"bleu","fr":"bleue"},{"en":"noir","fr":"noire"}]},{"q":{"en":"The sky is…","fr":"Le ciel est…"},"o":[{"en":"bleu (blue)","fr":"bleu"},{"en":"rouge (red)","fr":"rouge"},{"en":"vert (green)","fr":"vert"}]}]};
 
   // 1. Start language from the app: lesson.html?lang=fr (default English).
-  var lang = new URLSearchParams(location.search).get('lang') === 'fr' ? 'fr' : 'en';
+  var appLang = (window.MYTUTOR && window.MYTUTOR.lang) || new URLSearchParams(location.search).get('lang');
+  var lang = appLang === 'fr' ? 'fr' : 'en';
   var UI = {
     en: { learn: '📖 Learn', practice: '✏️ Practice', listen: '🔊 Listen', next: 'Next ➜', right: 'Well done! ✔',
           wrong: 'Not quite. The answer is: ', done: 'You finished! 🎉', score: 'Score: ', again: '🔄 Try again',

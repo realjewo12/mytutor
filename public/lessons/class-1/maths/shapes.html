@@ -75,7 +75,8 @@ footer{font-size:14px;color:var(--muted);text-align:center;padding:16px}
   var D = {"title":{"en":"Shapes around us","fr":"Les formes autour de nous"},"intro":{"en":"Shapes are everywhere. Let's find them!","fr":"Les formes sont partout. Cherchons-les !"},"learn":[{"i":"⚪","t":{"en":"A circle is round, like a plate.","fr":"Un cercle est rond, comme une assiette."}},{"i":"🟥","t":{"en":"A square has 4 equal sides.","fr":"Un carré a 4 côtés égaux."}},{"i":"🔺","t":{"en":"A triangle has 3 sides and 3 corners.","fr":"Un triangle a 3 côtés et 3 coins."}},{"i":"🚪","t":{"en":"A rectangle has 4 sides: 2 long and 2 short, like a door.","fr":"Un rectangle a 4 côtés : 2 longs et 2 courts, comme une porte."}}],"quiz":[{"q":{"en":"How many sides does a triangle have?","fr":"Combien de côtés a un triangle ?"},"o":["3","4","0"]},{"q":{"en":"Which shape is round?","fr":"Quelle forme est ronde ?"},"o":[{"en":"Circle","fr":"Le cercle"},{"en":"Square","fr":"Le carré"},{"en":"Triangle","fr":"Le triangle"}]},{"q":{"en":"A door looks like a…","fr":"Une porte ressemble à un…"},"o":[{"en":"rectangle","fr":"rectangle"},{"en":"circle","fr":"cercle"},{"en":"triangle","fr":"triangle"}]}]};
 
   // 1. Start language from the app: lesson.html?lang=fr (default English).
-  var lang = new URLSearchParams(location.search).get('lang') === 'fr' ? 'fr' : 'en';
+  var appLang = (window.MYTUTOR && window.MYTUTOR.lang) || new URLSearchParams(location.search).get('lang');
+  var lang = appLang === 'fr' ? 'fr' : 'en';
   var UI = {
     en: { learn: '📖 Learn', practice: '✏️ Practice', listen: '🔊 Listen', next: 'Next ➜', right: 'Well done! ✔',
           wrong: 'Not quite. The answer is: ', done: 'You finished! 🎉', score: 'Score: ', again: '🔄 Try again',

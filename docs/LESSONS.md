@@ -135,13 +135,21 @@ full lesson when it is ready: keep the same file name, or update the manifest.
 ## 2. What a lesson page receives, and what it may not do
 
 ### Language
-The app opens every lesson as `your-lesson.html?lang=en` or `?lang=fr`
-(the student's language). The lesson should **start** in that language.
-Its own EN/FR switch keeps working.
+The app tells every lesson which language to **start** in (the student's language):
+
+- in the **Android app**: in the address, `your-lesson.html?lang=en` or `?lang=fr`;
+- in the **web app** (offline version): in `window.MYTUTOR.lang` (`"en"` or `"fr"`),
+  because there the app hands the page to the frame directly and the address has no `?lang=`.
+
+So a lesson reads **both** (this also works when you open the file directly to test it):
 
 ```js
-var lang = new URLSearchParams(location.search).get('lang') === 'fr' ? 'fr' : 'en';
+var appLang = (window.MYTUTOR && window.MYTUTOR.lang) || new URLSearchParams(location.search).get('lang');
+var lang = appLang === 'fr' ? 'fr' : 'en';
 ```
+
+The lesson's own EN/FR switch keeps working. A lesson that reads only `?lang=`
+still works everywhere, but in the web app it would start in English.
 
 ### The sandbox (security)
 Lessons run inside a **sandboxed frame**: `sandbox="allow-scripts allow-modals"`.
@@ -175,8 +183,12 @@ Copy it into the technical section (e.g. after "M9. TECHNICAL & PORTABILITY"):
 ## MYTUTOR APP INTEGRATION
 * The lesson runs inside the MYTUTOR app, in a sandboxed iframe
   (sandbox="allow-scripts allow-modals", no allow-same-origin).
-* Start language: read the "lang" URL parameter (?lang=en or ?lang=fr) and start
-  in that language; default to English if missing. The EN/FR switch still works.
+* Start language: read window.MYTUTOR.lang first (web app), then the "lang" URL
+  parameter (?lang=en or ?lang=fr, Android app); default to English if both are
+  missing. The EN/FR switch still works:
+    var appLang = (window.MYTUTOR && window.MYTUTOR.lang)
+      || new URLSearchParams(location.search).get('lang');
+    var lang = appLang === 'fr' ? 'fr' : 'en';
 * localStorage/sessionStorage are NOT available: keep all state in JavaScript
   variables. Any storage access must be inside try/catch and never required.
 * Never access window.parent or window.top. Never navigate away, open new windows
@@ -199,7 +211,12 @@ Copy it into the technical section (e.g. after "M9. TECHNICAL & PORTABILITY"):
 
 ## 5. Size and offline
 
-Lessons in `public/lessons/` are part of the app, so they work offline, but every
-lesson makes the app download bigger. Keep files small (inline SVG, no embedded
-videos). Downloading lessons on demand is a later feature (out of scope for now);
+- **Android app:** every lesson in `public/lessons/` is inside the app, so all of
+  them work offline from the start. Every lesson makes the APK bigger.
+- **Web app:** to save data, a lesson is saved on the phone the **first time it is
+  opened online**; after that it works offline. A lesson never opened says so
+  clearly when offline.
+
+Keep files small (inline SVG, no embedded videos). Downloading lessons on demand
+is a later feature (out of scope for now);
 the manifest format is ready for it.

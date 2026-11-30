@@ -75,7 +75,8 @@ footer{font-size:14px;color:var(--muted);text-align:center;padding:16px}
   var D = {"title":{"en":"The passé composé (with avoir)","fr":"Le passé composé avec avoir"},"intro":{"en":"The passé composé tells what happened in the past.","fr":"Le passé composé raconte ce qui s'est passé."},"learn":[{"i":"⏮️","t":{"en":"J'ai mangé. = I ate / I have eaten.","fr":"Le passé composé exprime une action passée : J'ai mangé."}},{"i":"🧩","t":{"en":"It has 2 parts: avoir in the present + the past participle.","fr":"Il a 2 parties : l'auxiliaire avoir au présent + le participe passé."}},{"i":"✏️","t":{"en":"-er verbs: the past participle ends in -é: parler → parlé, jouer → joué.","fr":"Verbes en -er : le participe passé se termine par -é : parler → parlé, jouer → joué."}},{"i":"📋","t":{"en":"j'ai joué, tu as joué, il a joué, nous avons joué, vous avez joué, ils ont joué","fr":"j'ai joué, tu as joué, il a joué, nous avons joué, vous avez joué, ils ont joué"}}],"quiz":[{"q":{"en":"Hier, nous ___ au ballon. (jouer)","fr":"Hier, nous ___ au ballon. (jouer)"},"o":["avons joué","avez joué","ont jouer"]},{"q":{"en":"The past participle of \"chanter\" is…","fr":"Le participe passé de « chanter » est…"},"o":["chanté","chanter","chantons"]},{"q":{"en":"Elle ___ sa leçon. (réviser)","fr":"Elle ___ sa leçon. (réviser)"},"o":["a révisé","as révisé","a réviser"]}]};
 
   // 1. Start language from the app: lesson.html?lang=fr (default English).
-  var lang = new URLSearchParams(location.search).get('lang') === 'fr' ? 'fr' : 'en';
+  var appLang = (window.MYTUTOR && window.MYTUTOR.lang) || new URLSearchParams(location.search).get('lang');
+  var lang = appLang === 'fr' ? 'fr' : 'en';
   var UI = {
     en: { learn: '📖 Learn', practice: '✏️ Practice', listen: '🔊 Listen', next: 'Next ➜', right: 'Well done! ✔',
           wrong: 'Not quite. The answer is: ', done: 'You finished! 🎉', score: 'Score: ', again: '🔄 Try again',

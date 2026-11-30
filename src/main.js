@@ -2,6 +2,7 @@
 // App entry point: prepares language, registers screens, starts the router.
 
 import './styles.css';
+import { registerOfflineCache } from './pwa.js';
 import { initI18n, t, onLangChange } from './i18n.js';
 import { addRoute, setGuard, startRouter, go, currentName } from './router.js';
 import { getCurrentAccount, reconnectIfNeeded } from './services/auth.js';
@@ -85,6 +86,7 @@ async function start() {
   });
 
   startRouter();
+  registerOfflineCache(); // offline web app (built version only)
   syncSoon(); // catch up on anything left from last time
 }
 

@@ -89,5 +89,6 @@
   "classHome.subjectsTitle": "Subjects",
   "subject.back": "Subjects",
   "subject.lessonCount": "{count} lesson(s)",
-  "subject.empty": "No lessons in this subject yet."
+  "subject.empty": "No lessons in this subject yet.",
+  "lesson.notSavedOffline": "This lesson is not saved on this phone yet. Open it once with internet, then it will also work offline."
 }
