@@ -77,6 +77,10 @@ Then check and reload:
 npm run check:lessons
 ```
 
+It **fails** on a bad manifest, a missing file or an **empty** (0-byte) file, and
+**warns** about `.html` files in the class folder that no manifest entry lists
+(users cannot open those).
+
 It prints `✔ class-1: 2 subject(s): maths 2, english 1`, or tells you exactly what
 is wrong (bad JSON, missing file, missing French name…).
 
@@ -168,10 +172,15 @@ Your Level prompts already say: *"Browser storage is optional. If used, wrap eve
 read and write in try/catch, and the lesson must work without it."* That is
 exactly what the sandbox needs. Keep progress in JavaScript variables.
 
-The sample lesson (`public/lessons/class-1/test/sample-hello.html`) displays a
-**security check**: it must say *"Read the app's data: blocked ✔"*.
-**Delete the sample** (the `test` folder + the `test` subject in the manifest, and
-the empty `maths` example if unused) when your real Class 1 lessons are in.
+### Test the sandbox (optional, for the developer)
+`docs/samples/security-check.html` is a tiny page that shows, inside the app,
+whether it can read the app's data. To use it:
+
+1. Copy it into a subject folder, e.g. `public/lessons/class-1/maths/security-check.html`.
+2. Add it to that subject's `"lessons"` in the class manifest:
+   `{ "id": "security-check", "title": { "en": "Security check", "fr": "Vérification" }, "file": "security-check.html" }`
+3. Open it in the app: it must say *"Read the app's data: blocked ✔"*.
+4. **Remove it again** (file + manifest line) before you commit: it is not a lesson.
 
 ---
 

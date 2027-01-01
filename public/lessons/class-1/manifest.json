@@ -136,19 +136,6 @@
           "icon": "🔨"
         }
       ]
-    },
-    {
-      "id": "test",
-      "name": { "en": "Test (delete me)", "fr": "Test (à supprimer)" },
-      "icon": "🧪",
-      "lessons": [
-        {
-          "id": "sample-hello",
-          "title": { "en": "Sample lesson", "fr": "Leçon exemple" },
-          "file": "sample-hello.html",
-          "icon": "👋"
-        }
-      ]
     }
   ]
 }
