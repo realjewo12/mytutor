@@ -10,10 +10,9 @@ Lessons are separate HTML files, grouped by class and subject (see `docs/LESSONS
 **[▶ Open the live demo](https://realjewo12.github.io/mytutor/)**: no account needed. It opens with two
 invented students, and everything you do stays in your browser.
 
-> **Status (1 January 2027):** shell complete (steps 1–6, tested in the browser, as an
-> installed web app and as an Android app on an Android 15 phone, including airplane
-> mode). **61 public lessons** for Anglophone Class 1–6, 10 subjects each.
-> See [8. Next steps](#8-next-steps).
+> **Status (30 November 2026): shell complete, steps 1–6 done and tested** in the
+> browser, as an installed web app, and as an Android app on an Android 15 phone
+> (including airplane mode). See [8. Next steps](#8-next-steps).
 
 **Stack:** plain JavaScript + [Vite](https://vite.dev) (web app / PWA),
 Supabase (online accounts), Capacitor (Android app; iPhone later).
@@ -114,9 +113,17 @@ npx supabase functions deploy login-with-phone --no-verify-jwt
 Edit `public/config/classes.json`. Each class looks like this:
 
 ```json
-{ "id": "form-6", "name": { "en": "Form 6", "fr": "Form 6" }, "lessons": "lessons/form-6/manifest.json" }
+{ "id": "form-6", "name": { "en": "Form 6", "fr": "Form 6" }, "level": "secondary", "stream": "general", "lessons": "lessons/form-6/manifest.json" }
+{ "id": "terminale-c", "name": { "en": "Terminale C", "fr": "Terminale C" }, "level": "secondary", "stream": "general", "series": "C", "lessons": "lessons/terminale-c/manifest.json" }
 ```
 
+- **`level`**: `"primary"` or `"secondary"`. The app asks "Primary or secondary?"
+  before showing the classes.
+- **`stream`** (secondary only): `"general"` or `"technical"`. Classes are shown
+  under one heading per stream. Primary classes have no `stream`.
+- **`series`** (optional): a class split by series is one class per series, e.g.
+  `terminale-c`, `terminale-d`. Put them one after the other: the app shows them
+  as one row, "Terminale: A · C · D …".
 - **`id`** is permanent: lowercase letters, digits and `-`, unique across both
   subsystems. Students' saved choices point to this id.
 - **To rename**, change only `name`, never `id`.
@@ -256,18 +263,18 @@ To simulate airplane mode: DevTools (F12) → **Network** tab → throttling men
 8. **New phone simulation:** DevTools → Application → Local Storage → right-click
    `http://localhost:5173` → **Clear**. Log in again online: both students
    come back from Supabase.
-9. **classes.json:** add `{ "id": "form-6", "name": { "en": "Form 6", "fr": "Form 6" } }`
-   to the Anglophone list, reload → it appears in the class grid. Remove `6e`,
+9. **classes.json:** add `{ "id": "form-6", "name": { "en": "Form 6", "fr": "Form 6" }, "level": "secondary", "stream": "general" }`
+   to the Anglophone list, reload → it appears under Secondary. Remove `6e`,
    reload, open a 6e student → "The class saved before is no longer available".
    (Undo your edits afterwards.)
 
 ### Step 5: lessons and menu
 
-1. Choose a student in **Class 1**: the class home shows its 10 subjects
-   (🔢 Mathematics, 💬 French, 💻 ICT…), each with its number of lessons.
-2. **Mathematics → Counting to 10**: the lesson fills the screen with a
-   "← Mathematics" bar.
-   *Optional security check:* see "Test the sandbox" in `docs/LESSONS.md`.
+1. Choose a student in **Class 1**: the class home shows two subjects,
+   **🔢 Mathematics (0 lessons)** and **🧪 Test (1 lesson)**.
+2. Mathematics → "No lessons in this subject yet". Back → **Test** → **Sample lesson**:
+   it fills the screen with a "← Test" bar. Tap ⭐ a few times.
+   Its **Security check** must say *"Read the app's data: blocked ✔"*.
 3. The top bar or the browser/phone **Back** button goes up one level: lesson →
    subject → class home.
 4. A class without lessons (e.g. CP) says "No lessons for CP yet".
@@ -281,11 +288,11 @@ To simulate airplane mode: DevTools (F12) → **Network** tab → throttling men
 
 1. `npm run build` → the last lines say `✔ offline cache list: version …, N files`.
 2. `npm run preview` → open **http://localhost:4173**, log in, choose a student,
-   open one lesson (e.g. Mathematics → Counting to 10) once.
+   open the sample lesson once.
 3. DevTools (F12) → **Application → Service workers**: `sw.js` is "activated and running".
 4. **Network → Offline**, then **reload the page**: the app still opens. Log in
-   offline → you land on your class. The lesson you opened still opens, in the
-   app language.
+   offline → you land on your class. The sample lesson opens; it starts in the
+   app language; its security check still says "blocked ✔".
 5. Still offline, a lesson never opened before → "not saved on this phone yet".
 6. **Install it:** in Chrome's address bar (or menu ⋮ → "Install MYTUTOR" /
    "Add to Home screen" on a phone), the app opens in its own window with the M icon.
@@ -338,7 +345,7 @@ Notes:
 
 **Test on the phone:**
 1. The app opens with the MYTUTOR icon; sign up or log in (online).
-2. Add a student, choose Class 1, open a lesson (e.g. Mathematics → Counting to 10).
+2. Add a student, choose Class 1, open the sample lesson: security check "blocked ✔".
 3. Turn on **airplane mode**, close the app completely (swipe it away), reopen it:
    log in → you land on the student's class. Lessons still open.
 4. The phone's **Back** button goes up one level (lesson → subject → class home).
@@ -373,13 +380,8 @@ The shell is ready for **testing with a few families**. Before real users, in th
 | 2 | **Privacy notice + parent consent** at sign-up (check Cameroon's personal data protection rules) | The app stores data about children (first name, class) and parents' contact details. |
 | 3 | **Phone verification by SMS** | Today anyone can register someone else's phone number. |
 | 4 | **Release build**: signed release APK (keystore kept safe), `webContentsDebuggingEnabled: false` | The current APK is a *debug* version, fine for testing only. Needed for sharing widely or for the Play Store. |
-| 5 | **Private lessons** (beyond the public Class 1–6 set): lesson files in a private **Supabase Storage** bucket + a `lessons` table (class, subject, EN/FR title, free / private, version), downloaded only by accounts allowed to see them, then kept on the phone for offline use | Keeps private lessons out of the public repo and the public demo. This is the "lesson downloads" feature. |
-
-**Lessons (ongoing):** the 61 public lessons are mostly short starter lessons; replace them with
-full ones as they are ready (same file names, see `docs/LESSONS.md`). Check every change
-with `npm run check:lessons`: it now also fails on an **empty** lesson file and warns
-about `.html` files that no manifest lists.
+| 5 | **Your lessons**: add Class 1–2 lessons under `public/lessons/` and remove the sample `test` subject | See `docs/LESSONS.md`. Update section M9A of the Level 1 / Level 2 prompts so lessons read `window.MYTUTOR.lang`, then `?lang=`. |
 
 **Also planned:** iPhone app (Capacitor iOS; device storage switched to Capacitor Preferences) ·
-later features from the original plan, out of scope for the shell:
+later features from the original plan, out of scope for the shell: lesson downloads,
 progress tracking, payment (first 10 lessons free), teacher dashboard, AI features.

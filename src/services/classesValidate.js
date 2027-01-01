@@ -4,6 +4,8 @@
 // "npm run check:classes" command can both use it.
 
 const LANGS = ['en', 'fr'];
+export const LEVELS = ['primary', 'secondary'];
+export const STREAMS = ['general', 'technical']; // technical: classes to be added later
 
 /**
  * Throws an Error with a clear message if the config is wrong.
@@ -38,6 +40,19 @@ export function validateClassesConfig(config) {
       if (seenIds.has(cls.id)) fail(`class id "${cls.id}" is used twice. Ids must be unique.`);
       seenIds.add(cls.id);
       checkName(cls.name, `${cwhere} ("${cls.id}")`, fail);
+      // Level (primary / secondary) and, for secondary only, the stream.
+      if (!LEVELS.includes(cls.level)) {
+        fail(`${cwhere} ("${cls.id}"): "level" must be ${LEVELS.map((l) => `"${l}"`).join(' or ')}.`);
+      }
+      if (cls.level === 'primary' && cls.stream !== undefined) {
+        fail(`${cwhere} ("${cls.id}"): a primary class has no "stream".`);
+      }
+      if (cls.level === 'secondary' && !STREAMS.includes(cls.stream)) {
+        fail(`${cwhere} ("${cls.id}"): a secondary class needs "stream": ${STREAMS.map((s) => `"${s}"`).join(' or ')}.`);
+      }
+      if (cls.series !== undefined && (typeof cls.series !== 'string' || !/^[A-Z0-9]{1,6}$/.test(cls.series))) {
+        fail(`${cwhere} ("${cls.id}"): "series" must be short capital letters, e.g. "C" or "ABI".`);
+      }
       if (cls.lessons !== undefined && typeof cls.lessons !== 'string') {
         fail(`${cwhere}: "lessons" must be a text path, e.g. "lessons/${cls.id}/manifest.json".`);
       }

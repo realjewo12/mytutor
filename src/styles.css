@@ -165,6 +165,11 @@ form { display: flex; flex-direction: column; gap: 16px; margin-top: 8px; }
 .choice-title { font-size: 1.2rem; font-weight: 700; }
 .class-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; margin: 12px 0 20px; }
 .class-btn { min-height: 64px; font-size: 1.15rem; font-weight: 600; }
+.stream h3 { margin: 20px 0 4px; font-size: 1.05rem; color: var(--primary); text-transform: uppercase; letter-spacing: 0.04em; }
+.series-row h4 { margin: 14px 0 0; font-size: 1.1rem; }
+.series-grid { grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); margin-top: 6px; margin-bottom: 8px; }
+.series-grid .class-btn { min-height: 56px; }
+[aria-current="true"] .hint { color: inherit; opacity: 0.85; }
 [aria-current="true"] { background: var(--primary); color: var(--primary-ink); }
 
 /* Class home */
