@@ -4,11 +4,12 @@
 // variables starting with VITE_ to the app.
 
 import { createClient } from '@supabase/supabase-js';
+import { isDemo } from './demo.js';
 
 const url = import.meta.env.VITE_SUPABASE_URL;
 const key = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
-export const isConfigured = Boolean(url && key);
+export const isConfigured = Boolean(url && key) && !isDemo; // the demo never talks to a server
 
 // Where Supabase keeps the login session on the device. A fixed name lets
 // us clear it ourselves if logging out happens without internet.

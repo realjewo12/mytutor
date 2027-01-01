@@ -6,6 +6,7 @@
 
 import { validateLessonsManifest } from './lessonsValidate.js';
 import * as storage from './storage.js';
+import { isDemo } from './demo.js';
 
 /**
  * Returns one of:
@@ -27,7 +28,7 @@ export async function loadSubjects(cls) {
   if (text.trimStart().startsWith('<')) return { status: 'none' };
   try {
     const manifest = validateLessonsManifest(JSON.parse(text), cls.lessons);
-    return { status: 'ok', subjects: manifest.subjects };
+    return { status: 'ok', subjects: manifest.subjects.filter((s) => !(isDemo && s.id === 'test')) }; // no developer test page in the demo
   } catch (err) {
     return { status: 'error', message: err instanceof SyntaxError ? `${cls.lessons}: not valid JSON.` : err.message };
   }

@@ -9,6 +9,7 @@ import { getCurrentStudent, removeStudent, pendingCount } from '../services/stud
 import { loadClasses, findClass, label } from '../services/classes.js';
 import { syncNow } from '../services/sync.js';
 import { isOnline } from '../services/network.js';
+import { isDemo } from '../services/demo.js';
 
 export async function settingsScreen(container) {
   const account = await getCurrentAccount();
@@ -53,6 +54,8 @@ export async function settingsScreen(container) {
       languageToggle(),
     ),
 
+    // The demo has no account and no server, so the two cards below are not shown.
+    ...(isDemo ? [] : [
     // ---- saving to the account ----
     el('section', { class: 'card' },
       el('h2', {}, t('settings.sync')),
@@ -95,5 +98,6 @@ export async function settingsScreen(container) {
         }, t('settings.removeAccount')),
       ),
     ),
+    ]),
   );
 }

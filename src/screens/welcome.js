@@ -9,14 +9,15 @@ import { go } from '../router.js';
 import { isConfigured } from '../services/supabase.js';
 import { listAccounts } from '../services/accounts.js';
 import { removeAccountFromDevice } from '../services/auth.js';
+import { isDemo, startDemo } from '../services/demo.js';
 
 export async function welcomeScreen(container) {
-  const saved = await listAccounts();
+  const saved = isDemo ? [] : await listAccounts();
 
   container.append(
     // Developer warning if .env is missing (see README, step 2).
     // (container.append would print the word "null", so we spread an empty list instead.)
-    ...(isConfigured ? [] : [el('p', { class: 'form-error', role: 'alert' }, t('err.config'))]),
+    ...(isConfigured || isDemo ? [] : [el('p', { class: 'form-error', role: 'alert' }, t('err.config'))]),
     el('header', { class: 'screen-header' },
       el('h1', { class: 'brand' },
         // alt="" : the name next to it already says MYTUTOR (no double reading for screen readers)
@@ -27,6 +28,20 @@ export async function welcomeScreen(container) {
     ),
     el('p', { class: 'lead' }, t('welcome.tagline')),
   );
+
+  if (isDemo) {
+    container.append(
+      el('div', { class: 'stack' },
+        el('button', {
+          type: 'button',
+          class: 'btn-primary',
+          onclick: async () => { await startDemo(); go('students'); },
+        }, t('demo.start')),
+      ),
+      el('p', { class: 'hint' }, t('demo.about')),
+    );
+    return;
+  }
 
   if (saved.length > 0) {
     container.append(

@@ -10,6 +10,7 @@ import { listStudents, setCurrentStudent, pendingCount } from '../services/stude
 import { loadClasses, findClass, label } from '../services/classes.js';
 import { landingScreen } from '../services/landing.js';
 import { isOnline } from '../services/network.js';
+import { isDemo } from '../services/demo.js';
 
 export async function studentsScreen(container) {
   const account = await getCurrentAccount();
@@ -35,11 +36,13 @@ export async function studentsScreen(container) {
       el('h1', {}, t('students.title')),
       languageToggle(),
     ),
-    el('p', { class: 'hint' }, t('home.loggedInAs', { who: account.email })),
-    el('p', { class: online ? 'ok' : 'notice' },
-      online ? t('home.modeOnline') : t('home.modeOffline'),
-      waiting > 0 ? ` · ${t('students.waiting', { count: waiting })}` : '',
-    ),
+    ...(isDemo ? [el('p', { class: 'notice' }, t('demo.notice'))] : [
+      el('p', { class: 'hint' }, t('home.loggedInAs', { who: account.email })),
+      el('p', { class: online ? 'ok' : 'notice' },
+        online ? t('home.modeOnline') : t('home.modeOffline'),
+        waiting > 0 ? ` · ${t('students.waiting', { count: waiting })}` : '',
+      ),
+    ]),
   );
 
   if (list.length === 0) {
@@ -69,7 +72,7 @@ export async function studentsScreen(container) {
         type: 'button',
         class: 'link',
         onclick: async () => { await logOut(); go('welcome'); },
-      }, t('common.logout')),
+      }, t(isDemo ? 'demo.leave' : 'common.logout')),
     ),
   );
 }

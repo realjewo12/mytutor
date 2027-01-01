@@ -9,9 +9,13 @@ export function registerOfflineCache() {
   const isNativeApp = Boolean(window.Capacitor?.isNativePlatform?.());
   if (isDev || isNativeApp || !('serviceWorker' in navigator)) return;
 
-  window.addEventListener('load', () => {
+  const register = () => {
     navigator.serviceWorker.register('sw.js').catch((err) => {
       console.warn('[offline] service worker not registered:', err.message);
     });
-  });
+  };
+  // The app starts asynchronously, so the page may have finished loading already.
+  // 'load' fires only once: waiting for it then would mean never going offline.
+  if (document.readyState === 'complete') register();
+  else window.addEventListener('load', register, { once: true });
 }

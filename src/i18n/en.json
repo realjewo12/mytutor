@@ -90,5 +90,9 @@
   "subject.back": "Subjects",
   "subject.lessonCount": "{count} lesson(s)",
   "subject.empty": "No lessons in this subject yet.",
-  "lesson.notSavedOffline": "This lesson is not saved on this phone yet. Open it once with internet, then it will also work offline."
+  "lesson.notSavedOffline": "This lesson is not saved on this phone yet. Open it once with internet, then it will also work offline.",
+  "demo.start": "Try the demo",
+  "demo.about": "No account needed. The students are invented, and everything you do stays in this browser.",
+  "demo.notice": "Demo: nothing is sent to a server",
+  "demo.leave": "Leave the demo"
 }
