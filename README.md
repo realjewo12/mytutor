@@ -7,6 +7,9 @@ Francophone subsystems). This repository is the **shell**: accounts,
 students, class selection and the class home where lessons are plugged in.
 Lessons are separate HTML files, grouped by class and subject (see `docs/LESSONS.md`).
 
+**[▶ Open the live demo](https://realjewo12.github.io/mytutor/)**: no account needed. It opens with two
+invented students, and everything you do stays in your browser.
+
 > **Status (30 November 2026): shell complete, steps 1–6 done and tested** in the
 > browser, as an installed web app, and as an Android app on an Android 15 phone
 > (including airplane mode). See [8. Next steps](#8-next-steps).
@@ -52,8 +55,13 @@ npm run preview    # serves dist/ at http://localhost:4173
 ```
 
 The offline cache only works in this **built** version (never in `npm run dev`,
-so your edits always show while developing). To put the web app online later,
+so your edits always show while developing). To put the web app online,
 upload `dist/` to any static host with **HTTPS** (required for offline mode).
+
+**Public demo:** every push to `main` builds the app with `VITE_DEMO=true` (sample
+students, no sign-up, no server) and publishes it on GitHub Pages: see
+`.github/workflows/demo.yml`. To try that version on your computer:
+`VITE_DEMO=true npm run dev`.
 
 ## 3. Set up Supabase (once)
 
