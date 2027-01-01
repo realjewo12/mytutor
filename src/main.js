@@ -8,6 +8,7 @@ import { initI18n, t, onLangChange } from './i18n.js';
 import { addRoute, setGuard, startRouter, go, currentName } from './router.js';
 import { getCurrentAccount, reconnectIfNeeded } from './services/auth.js';
 import { isConfigured } from './services/supabase.js';
+import { isDemo } from './services/demo.js';
 import { getCurrentStudent, updateStudent, onStudentsChanged } from './services/students.js';
 import { landingScreen, hasValidClass } from './services/landing.js';
 import { syncNow, syncSoon } from './services/sync.js';
@@ -23,7 +24,7 @@ import { lessonScreen } from './screens/lesson.js';
 import { settingsScreen } from './screens/settings.js';
 
 // Screens anyone can see. Every other screen needs a logged-in account.
-const PUBLIC_SCREENS = ['welcome', 'login', 'signup'];
+const PUBLIC_SCREENS = isDemo ? ['welcome'] : ['welcome', 'login', 'signup'];
 // Screens that also need a chosen student.
 const STUDENT_SCREENS = ['choose-class', 'class-home', 'subject', 'lesson', 'settings'];
 // Screens that need the student's class to still exist in classes.json.
@@ -36,7 +37,7 @@ async function start() {
   await initI18n();
   await initNetwork(); // must come before any screen asks "online?"
 
-  if (!isConfigured) {
+  if (!isConfigured && !isDemo) {
     // .env is missing or incomplete: explain instead of failing silently.
     console.error(t('err.config'));
   }

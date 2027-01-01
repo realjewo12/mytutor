@@ -90,5 +90,9 @@
   "subject.back": "Matières",
   "subject.lessonCount": "{count} leçon(s)",
   "subject.empty": "Pas encore de leçons dans cette matière.",
-  "lesson.notSavedOffline": "Cette leçon n'est pas encore enregistrée sur ce téléphone. Ouvrez-la une fois avec internet, ensuite elle marchera aussi hors ligne."
+  "lesson.notSavedOffline": "Cette leçon n'est pas encore enregistrée sur ce téléphone. Ouvrez-la une fois avec internet, ensuite elle marchera aussi hors ligne.",
+  "demo.start": "Essayer la démo",
+  "demo.about": "Pas besoin de compte. Les élèves sont inventés et tout ce que vous faites reste dans ce navigateur.",
+  "demo.notice": "Démo : rien n'est envoyé à un serveur",
+  "demo.leave": "Quitter la démo"
 }
