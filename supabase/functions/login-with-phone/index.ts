@@ -18,6 +18,16 @@
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
+
+// New API keys (sb_secret_... / sb_publishable_...). Supabase gives them to
+// functions as JSON: {"default": "sb_..."}. If they are missing, fall back to
+// the legacy keys so the function keeps working during the switch.
+function newKey(name: string): string | undefined {
+  try { return JSON.parse(Deno.env.get(name) ?? '{}')['default']; } catch { return undefined; }
+}
+const SECRET_KEY = newKey('SUPABASE_SECRET_KEYS') ?? Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+const PUBLISHABLE_KEY = newKey('SUPABASE_PUBLISHABLE_KEYS') ?? Deno.env.get('SUPABASE_ANON_KEY')!;
+
 const MAX_FAILURES = 5;     // failed attempts allowed...
 const WINDOW_MINUTES = 15;  // ...within this many minutes, per phone number
 
@@ -54,7 +64,7 @@ Deno.serve(async (req) => {
 
   const url = Deno.env.get('SUPABASE_URL')!;
   // The service role key bypasses RLS. It exists ONLY on the server.
-  const admin = createClient(url, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, noSession);
+  const admin = createClient(url, SECRET_KEY, noSession);
 
   // 0. Is this phone locked? Count its failures in the last 15 minutes.
   const since = new Date(Date.now() - WINDOW_MINUTES * 60_000).toISOString();
@@ -93,7 +103,7 @@ Deno.serve(async (req) => {
   }
 
   // 2. Normal password login with that email (Supabase checks the hash).
-  const pub = createClient(url, Deno.env.get('SUPABASE_ANON_KEY')!, noSession);
+    const pub = createClient(url, PUBLISHABLE_KEY, noSession);
   const { data, error } = await pub.auth.signInWithPassword({ email, password });
   if (error || !data.session) {
     if (error?.status === 429) return json({ error: 'rate_limited' }, 429);
