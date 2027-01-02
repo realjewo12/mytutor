@@ -16,11 +16,15 @@
 --   next term starts (term 3: until the school year ends).
 --
 -- WHERE THINGS LIVE:
---   classes / subjects / lessons tables = the CATALOG (titles, order, rules).
+--   classes / subjects / lessons tables = the CATALOG (order, rules).
 --     Everyone logged in can read the whole catalog, so parents can SEE
 --     the paid lessons before buying.
---   Storage bucket "lessons" (private)  = the lesson HTML FILES.
---     A file can only be downloaded if can_access_lesson() says yes.
+--   lesson_contents                      = each lesson ONCE: titles, file, version.
+--     A lesson can be SHARED by several classes (e.g. the same Computer
+--     Science lesson in 2nde D and 2nde TI): one content, many placements.
+--   Storage bucket "lessons" (private)  = the lesson HTML FILES (content/<id>.html).
+--     A file can only be downloaded if can_access_lesson() says yes for at
+--     least ONE class that shows it.
 --   entitlements                         = what an account has paid for.
 --
 -- WHO WRITES: nobody from the app. Catalog rows are added by your upload
@@ -125,38 +129,53 @@ create table public.subjects (
 );
 
 -- ---------------------------------------------------------------------------
--- 3. LESSONS of a subject
---    Permanent id = class_id + subject_id + id. NEVER rename or reuse one:
---    progress and payments will point to it.
+-- 3. LESSONS
+--    lesson_contents = WHAT the lesson is (stored once, even if shared).
+--    lessons         = WHERE it appears: class + subject + position.
+--    This is a MANY-TO-MANY link between classes and lesson contents:
+--    fix a shared lesson once (version + 1) and every class gets the fix.
+--    Permanent ids: content id (e.g. "cs-intro-algorithms") and
+--    class_id + subject_id + content_id. NEVER rename or reuse them:
+--    progress and payments will point to them.
 -- ---------------------------------------------------------------------------
-create table public.lessons (
-  class_id   text not null,
-  subject_id text not null,
-  id         text not null check (id ~ '^[a-z0-9][a-z0-9-]*$'),   -- e.g. "fractions"
+create table public.lesson_contents (
+  id         text primary key check (id ~ '^[a-z0-9][a-z0-9-]*$'),  -- e.g. "cs-intro-algorithms"
   title_en   text not null,
   title_fr   text not null,
   icon       text,
-  position   int  not null,               -- order inside the subject (1, 2, 3...)
-  file_path  text not null unique,        -- in the "lessons" bucket: <class>/<subject>/<lesson>.html
-  version    int  not null default 1,     -- +1 when you change a lesson -> phones re-download it
+  file_path  text not null unique,         -- in the "lessons" bucket: content/<id>.html
+  version    int  not null default 1,      -- +1 when you change the lesson -> phones re-download it
+  updated_at timestamptz not null default now(),
+  check (file_path = 'content/' || id || '.html')
+);
+
+create table public.lessons (
+  class_id   text not null,
+  subject_id text not null,
+  content_id text not null references public.lesson_contents (id) on delete restrict,
+  position   int  not null,                -- order inside the subject (1, 2, 3...); the free-10 rule uses it
   published  boolean not null default true,
   updated_at timestamptz not null default now(),
-  primary key (class_id, subject_id, id),
-  foreign key (class_id, subject_id) references public.subjects (class_id, id) on delete cascade,
-  check (file_path = class_id || '/' || subject_id || '/' || id || '.html')
+  primary key (class_id, subject_id, content_id),  -- a lesson appears once per subject of a class
+  foreign key (class_id, subject_id) references public.subjects (class_id, id) on delete cascade
 );
 
 -- "Lessons of this subject, in order" (menus, next/previous, the free-10 rule).
-create index lessons_order_idx on public.lessons (class_id, subject_id, position, id);
+create index lessons_order_idx on public.lessons (class_id, subject_id, position, content_id);
+-- "Which classes show this content?" (the download rule for shared files).
+create index lessons_content_idx on public.lessons (content_id);
 -- "What changed since my last sync?" (phones download only new/updated rows).
 create index lessons_updated_idx on public.lessons (updated_at);
 create index subjects_updated_idx on public.subjects (updated_at);
+create index lesson_contents_updated_idx on public.lesson_contents (updated_at);
 
 create trigger classes_touch_updated_at before update on public.classes
   for each row execute function public.touch_updated_at();
 create trigger subjects_touch_updated_at before update on public.subjects
   for each row execute function public.touch_updated_at();
 create trigger lessons_touch_updated_at before update on public.lessons
+  for each row execute function public.touch_updated_at();
+create trigger lesson_contents_touch_updated_at before update on public.lesson_contents
   for each row execute function public.touch_updated_at();
 
 -- ---------------------------------------------------------------------------
@@ -231,12 +250,12 @@ as $$
       where earlier.class_id = l.class_id
         and earlier.subject_id = l.subject_id
         and earlier.published
-        and (earlier.position, earlier.id) < (l.position, l.id)
+        and (earlier.position, earlier.content_id) < (l.position, l.content_id)
     ) < c.free_lessons
   end
   from public.lessons l
   join public.classes c on c.id = l.class_id
-  where l.class_id = p_class and l.subject_id = p_subject and l.id = p_lesson
+  where l.class_id = p_class and l.subject_id = p_subject and l.content_id = p_lesson
     and l.published;
 $$;
 
@@ -276,6 +295,8 @@ as $$
 $$;
 
 -- Same rule, from a file path in the bucket (used by the Storage policy).
+-- A SHARED file may be downloaded if ANY class that shows it is open to the
+-- account (so a lesson placed in a free class is free everywhere).
 create function public.can_read_lesson_file(p_path text)
 returns boolean
 language sql
@@ -283,11 +304,10 @@ stable
 security definer
 set search_path = ''
 as $$
-  select coalesce(
-    (select public.can_access_lesson(l.class_id, l.subject_id, l.id)
-       from public.lessons l
-      where l.file_path = p_path and l.published),
-    false);
+  select coalesce(bool_or(public.can_access_lesson(l.class_id, l.subject_id, l.content_id)), false)
+  from public.lesson_contents c
+  join public.lessons l on l.content_id = c.id
+  where c.file_path = p_path and l.published;
 $$;
 
 revoke execute on function public.lesson_is_free(text, text, text) from public, anon;
@@ -303,6 +323,7 @@ grant execute on function public.can_read_lesson_file(text) to authenticated;
 alter table public.classes      enable row level security;
 alter table public.subjects     enable row level security;
 alter table public.lessons      enable row level security;
+alter table public.lesson_contents enable row level security;
 alter table public.school_years enable row level security;
 alter table public.terms        enable row level security;
 alter table public.entitlements enable row level security;
@@ -311,6 +332,7 @@ alter table public.entitlements enable row level security;
 create policy "Read classes"  on public.classes  for select to authenticated using (true);
 create policy "Read subjects" on public.subjects for select to authenticated using (true);
 create policy "Read lessons"  on public.lessons  for select to authenticated using (published);
+create policy "Read lesson contents" on public.lesson_contents for select to authenticated using (true);
 create policy "Read school years" on public.school_years for select to authenticated using (true);
 create policy "Read terms"    on public.terms    for select to authenticated using (true);
 
@@ -320,7 +342,7 @@ create policy "Read own entitlements"
   to authenticated
   using ((select auth.uid()) = account_id);
 
-revoke insert, update, delete on public.classes, public.subjects, public.lessons,
+revoke insert, update, delete on public.classes, public.subjects, public.lessons, public.lesson_contents,
   public.school_years, public.terms, public.entitlements from anon, authenticated;
 
 -- ---------------------------------------------------------------------------
